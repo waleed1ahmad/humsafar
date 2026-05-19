@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Humsafar Daily Reporting V22</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root{
+  --red:#C8102E; --red-dk:#8B0B1F; --red-lt:#FDECEA;
+  --bg:#F4F2ED; --surface:#FFFFFF; --surface2:#FAFAF7;
+  --border:#DDD9CF; --border2:#EBE7DF;
+  --text:#1C1814; --muted:#8A837A;
+  --accent:#F0EBE0;
+  --green:#1F6B3A; --green-bg:#EAF5EE; --green-bd:#9DD4B0;
+  --amber:#92550A; --amber-bg:#FFF4E0; --amber-bd:#F5C97A;
+  --flag:#C8102E; --flag-bg:#FDECEA; --flag-bd:#F5AAAA;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+  --radius:6px;
+}
+
+/* ── RESET ───────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;padding:16px 12px 80px;}
+
+/* ── PAGE ────────────────────────────────────────────────────── */
+.page{max-width:740px;margin:0 auto;}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+.header{
+  background:var(--red);
+  color:#fff;
+  padding:18px 22px 16px;
+  border-radius:10px 10px 0 0;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+}
+.hd-left{}
+.hd-brand{font-size:18px;font-weight:700;letter-spacing:-.02em;}
+.hd-sub{font-size:11px;font-weight:300;opacity:.8;margin-top:2px;}
+.hd-right{flex-shrink:0;text-align:right;}
+.hd-right label{font-size:10px;opacity:.7;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em;}
+.hd-right input{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-family:var(--mono);font-size:13px;
+  padding:5px 10px;border-radius:5px;width:132px;text-align:center;
+}
+.hd-right input:focus{outline:none;background:rgba(255,255,255,.25);}
+@media(max-width:520px){.header{flex-direction:column;}.hd-right{text-align:left;}}
+
+/* ── SECTION CARD ────────────────────────────────────────────── */
+.card{background:var(--surface);border:1px solid var(--border);border-top:none;padding:14px 16px 16px;}
+.card:last-of-type{border-radius:0 0 10px 10px;}
+
+.card-hdr{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border2);}
+.sec-badge{
+  background:var(--red);color:#fff;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sec-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--red-dk);}
+.alert-pill{
+  display:none;margin-left:6px;
+  background:var(--flag-bg);border:1px solid var(--flag-bd);
+  color:var(--flag);font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:20px;
+}
+.alert-pill.show{display:inline-block;}
+
+/* ── GRID HELPERS ────────────────────────────────────────────── */
+.g{display:grid;gap:5px;align-items:center;margin-bottom:5px;font-size:12px;}
+.g2{grid-template-columns:160px 1fr;}
+.g3{grid-template-columns:160px 1fr 1fr;}
+.g4{grid-template-columns:160px 1fr 1fr 1fr;}
+.g5{grid-template-columns:130px 1fr 1fr 1fr 1fr;}
+.g6{grid-template-columns:110px 70px 1fr 1fr 1fr 80px;}
+.col-h{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;}
+.lbl{font-size:11px;color:var(--muted);font-weight:600;}
+
+/* ── INPUTS ──────────────────────────────────────────────────── */
+input[type=text],input[type=number],select{
+  width:100%;
+  background:var(--accent);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:5px 7px;
+  font-family:var(--mono);font-size:11px;color:var(--text);
+  transition:border-color .15s,background .15s;
+  -moz-appearance:textfield;
+}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+input:focus,select:focus{outline:none;border-color:var(--red);background:#fff;}
+input.c{background:var(--green-bg);border-color:var(--green-bd);color:var(--green);font-weight:600;cursor:default;}
+input.w{background:var(--amber-bg);border-color:var(--amber-bd);color:var(--amber);font-weight:700;}
+input.f{background:var(--flag-bg);border-color:var(--flag-bd);color:var(--flag);font-weight:700;}
+input[readonly]{cursor:default;}
+.tag{
+  display:flex;align-items:center;justify-content:center;
+  background:var(--border2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:5px 6px;
+  font-family:var(--mono);font-size:10px;font-weight:500;color:var(--muted);
+}
+.tag.d1{background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;}
+.tag.e1{background:#F3E8FF;border-color:#C8A0FF;color:#6622AA;}
+
+/* ── TOTAL ROW ───────────────────────────────────────────────── */
+.tot{background:var(--accent);border-radius:var(--radius);padding:6px 10px;display:grid;gap:5px;align-items:center;margin-top:6px;}
+.tot.g2{grid-template-columns:160px 1fr;}
+.tot.g4{grid-template-columns:160px 1fr 1fr 1fr;}
+.tot .lbl{color:var(--red-dk);font-weight:700;font-size:11px;}
+.tot input{background:#fff;font-weight:700;}
+
+/* ── DIVIDER ─────────────────────────────────────────────────── */
+hr.dv{border:none;border-top:1px dashed var(--border);margin:9px 0;}
+
+/* ── HINT TEXT ───────────────────────────────────────────────── */
+.hint{font-size:10px;color:var(--muted);font-style:italic;margin-top:5px;}
+.hint.err{color:var(--flag);font-style:normal;font-weight:600;}
+
+/* ── RECOVERY TABLE ──────────────────────────────────────────── */
+.rt{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}
+.rt th{background:var(--accent);color:var(--red-dk);font-weight:700;padding:5px 7px;
+  text-align:left;border:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
+.rt td{padding:3px 5px;border:1px solid var(--border);vertical-align:middle;}
+.rt tr:nth-child(even) td{background:var(--surface2);}
+.rt input,.rt select{background:transparent;border:none;padding:2px 4px;font-size:11px;border-radius:3px;}
+.rt input:focus,.rt select:focus{background:#fff;border:1px solid var(--red);}
+.rt tfoot td{background:var(--accent);font-weight:700;font-size:11px;color:var(--red-dk);}
+
+/* ── BUTTONS ─────────────────────────────────────────────────── */
+.btn-bar{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap;}
+button{font-family:var(--sans);font-size:12px;font-weight:600;padding:9px 18px;
+  border-radius:var(--radius);border:none;cursor:pointer;transition:opacity .15s,transform .1s;}
+button:active{transform:scale(.97);}
+.btn-p{background:var(--red);color:#fff;}
+.btn-s{background:#fff;color:var(--text);border:1.5px solid var(--border);}
+.btn-sm{font-size:11px;padding:5px 12px;margin-top:7px;}
+.btn-p:hover,.btn-s:hover{opacity:.85;}
+
+/* ── WA PREVIEW ──────────────────────────────────────────────── */
+.wa-wrap{display:none;margin-top:18px;background:#E8F5E0;border:1.5px solid #A8D898;border-radius:10px;padding:14px 18px;}
+.wa-wrap.show{display:block;}
+.wa-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#1A6B1A;margin-bottom:9px;}
+.wa-txt{font-family:var(--mono);font-size:11px;line-height:1.85;white-space:pre-wrap;color:#1A1A1A;word-break:break-word;}
+.copy-btn{margin-top:11px;background:#25D366;color:#fff;font-size:12px;font-weight:700;
+  padding:9px 18px;border-radius:var(--radius);border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+.copy-btn:hover{opacity:.88;}
+
+/* ── VALIDATION NOTES ────────────────────────────────────────── */
+#val-notes{display:none;margin-top:14px;background:var(--flag-bg);border:1.5px solid var(--flag-bd);
+  border-radius:8px;padding:12px 16px;}
+#val-notes.show{display:block;}
+#val-notes h4{font-size:11px;font-weight:700;color:var(--flag);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
+#val-notes ul{list-style:none;padding:0;}
+#val-notes li{font-size:11px;color:var(--flag);margin-bottom:4px;padding-left:14px;position:relative;}
+#val-notes li::before{content:'•';position:absolute;left:0;font-size:10px;}
+
+/* ── FLOW / SUMMARY PANELS ───────────────────────────────────── */
+.flow-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;}
+.flow-status input{flex:1;min-width:210px;}
+.summary-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.summary-row .tot{margin-top:0;}
+@media(max-width:560px){.summary-row{grid-template-columns:1fr;}}
+
+.workflow-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;
+  list-style:none;counter-reset:step;margin:8px 0 10px;padding:0;
+}
+.workflow-list li{
+  counter-increment:step;font-size:10.5px;color:var(--text);
+  display:flex;gap:7px;align-items:flex-start;line-height:1.35;
+}
+.workflow-list li::before{
+  content:counter(step);
+  width:17px;height:17px;flex:0 0 17px;border-radius:50%;
+  background:var(--red);color:#fff;font-family:var(--mono);
+  font-size:9px;display:flex;align-items:center;justify-content:center;
+}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;}
+.status-grid .g{margin-bottom:0;}
+.mini-summary{background:#FFFDF8;border-top:1px solid var(--border);}
+.mini-summary .summary-row{grid-template-columns:1fr 1fr;}
+.row-error{background:var(--flag-bg) !important;outline:1.5px solid var(--flag-bd);}
+.row-warn{background:var(--amber-bg) !important;outline:1.2px solid var(--amber-bd);}
+input.invalid,select.invalid{border-color:var(--flag) !important;background:var(--flag-bg) !important;color:var(--flag) !important;}
+input.review,select.review{border-color:var(--amber-bd) !important;background:var(--amber-bg) !important;color:var(--amber) !important;}
+#val-notes{background:#fff;border-color:var(--border);}
+#val-notes .val-section{margin-bottom:10px;}
+#val-notes .val-section:last-child{margin-bottom:0;}
+#val-notes .hard-title{color:var(--flag);}
+#val-notes .warn-title{color:var(--amber);}
+#val-notes .hard-list li{color:var(--flag);}
+#val-notes .warn-list li{color:var(--amber);}
+.backup-note{font-size:10px;color:var(--muted);margin-top:6px;}
+@media(max-width:560px){
+  .workflow-list,.status-grid,.mini-summary .summary-row{grid-template-columns:1fr;}
+}
+
+/* ── SUBSECTION LABEL ────────────────────────────────────────── */
+.sub-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);margin:10px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--border2);}
+
+/* ── BILINGUAL LABELS ────────────────────────────────────────── */
+.lbl{display:flex;flex-direction:column;gap:1px;}
+.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;font-size:11px;
+  color:var(--red-dk);font-weight:600;direction:rtl;line-height:1.6;letter-spacing:0;}
+.en-lbl{font-size:10px;color:var(--muted);font-weight:600;}
+
+/* ── CREDIT WARNING BOX ──────────────────────────────────────── */
+.credit-warn{
+  background:#FFF8E0;border:1.5px solid #F0CC60;border-radius:6px;
+  padding:9px 12px;margin:8px 0;font-size:11px;color:#7A5500;
+}
+.credit-warn .cw-en{font-weight:600;margin-bottom:4px;}
+.credit-warn .cw-ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;
+  direction:rtl;font-size:12px;color:#5A3E00;line-height:1.8;display:block;}
+
+
+@page{size:A4 portrait;margin:9mm;}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface2:#FBFAF7;--accent:#F6F3EC;--border:#D3CEC3;--border2:#E5E0D7;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html,body{background:#fff !important;}
+  body{padding:0;font-size:9pt;line-height:1.28;color:#111;}
+  .page{max-width:none;margin:0;}
+  .btn-bar,.wa-wrap,.copy-btn,.hint,.credit-warn,.btn-s,.btn-p,.screen-only,.backup-note{display:none !important;}
+  .header{background:var(--red) !important;color:#fff !important;border:none;border-radius:0;padding:12px 14px 10px;margin-bottom:8px;}
+  .hd-brand{font-size:17pt;letter-spacing:0;}
+  .hd-sub{color:#fff !important;opacity:.92;font-size:8pt;}
+  .hd-right label{color:#fff !important;opacity:.8;font-size:7pt;}
+  .hd-right input{background:transparent !important;color:#fff !important;border:none !important;padding:0;width:auto;text-align:right;font-size:11pt;font-weight:700;}
+  .card{border:1px solid var(--border) !important;border-top:1px solid var(--border) !important;border-radius:0 !important;padding:10px 12px;margin-bottom:8px;background:#fff !important;break-inside:avoid;page-break-inside:avoid;}
+  .card-hdr{border-bottom:1px solid var(--border2) !important;margin-bottom:8px;padding-bottom:6px;}
+  .sec-badge{background:var(--red) !important;color:#fff !important;width:18px;height:18px;border-radius:3px;font-size:8px;}
+  .sec-title{color:var(--red-dk) !important;font-size:9pt;letter-spacing:.05em;}
+  .sub-lbl{color:#5F574F !important;border-bottom:1px solid var(--border2) !important;margin-top:7px;padding-bottom:3px;font-size:7.5pt;}
+  .lbl,.col-h{color:#5F574F !important;}
+  .g{gap:4px;margin-bottom:4px;font-size:8.5pt;}
+  .g2{grid-template-columns:145px 1fr;}
+  .g3{grid-template-columns:145px 1fr 1fr;}
+  .g4{grid-template-columns:145px 1fr 1fr 1fr;}
+  .g5{grid-template-columns:105px 1fr 1fr 1fr 1fr;}
+  .g6{grid-template-columns:92px 48px 1fr 1fr 1fr 48px;}
+  input,select,textarea{border:none !important;background:transparent !important;box-shadow:none !important;color:#111 !important;padding:0 !important;font-size:8.5pt !important;appearance:none;-webkit-appearance:none;}
+  input.c,input.w,input.f{font-weight:700;}
+  input.c{color:#14552D !important;}
+  input.w{color:#8A4B00 !important;}
+  input.f{color:var(--red) !important;}
+  .tot{background:var(--accent) !important;border:1px solid var(--border) !important;border-left:3px solid var(--red) !important;border-radius:0 !important;padding:6px 8px;margin-top:5px;}
+  .tot.g2{grid-template-columns:145px 1fr;}
+  .summary-row{gap:7px;}
+  .summary-row .tot.g2{grid-template-columns:130px 1fr;}
+  .workflow-list{grid-template-columns:1fr 1fr;gap:3px 9px;margin:4px 0 6px;}
+  .workflow-list li{font-size:7pt;}
+  .workflow-list li::before{width:14px;height:14px;flex-basis:14px;font-size:7px;}
+  .mini-summary{break-inside:avoid;page-break-inside:avoid;}
+  .rt{font-size:8pt;margin-top:6px;}
+  .rt th{background:var(--red-dk) !important;color:#fff !important;border:1px solid var(--red-dk) !important;padding:5px 6px;font-size:7pt;}
+  .rt td{padding:4px 6px;border:1px solid var(--border) !important;background:#fff !important;color:#111 !important;}
+  .rt tr:nth-child(even) td{background:var(--surface2) !important;}
+  .rt tfoot td{background:var(--accent) !important;color:#111 !important;font-weight:700;}
+  #val-notes.show{display:block !important;border:1px solid #E0A7AE !important;background:#FFF7F7 !important;color:#111 !important;margin:0 0 8px;padding:8px 10px;}
+  #val-notes h4{color:var(--red) !important;font-size:8pt;}
+  #val-notes li{color:#111 !important;font-size:8pt;}
+  .g,.g2,.g3,.g4,.g5,.g6,.tot,.rt tr{break-inside:avoid;page-break-inside:avoid;}
+  .page-break-before{page-break-before:always;}
+}
+
+@media(max-width:560px){
+  .g4{grid-template-columns:100px 1fr 1fr;}
+  .g5,.g6{grid-template-columns:85px 1fr 1fr 1fr;font-size:10px;}
+}
+</style>
+</head>
+<body>
+<!-- Volume 20.1: staff-proof daily close workflow with true recovery vs non-customer inflow separation -->
+<div class="page">
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="hd-left">
+    <div class="hd-brand">⛽ Humsafar Petroleum · ہمسفر پیٹرولیم</div>
+    <div class="hd-sub">Humsafar Daily Reporting V20.1 · Staff-Proof Daily Close · Total Parco Franchise</div>
+  </div>
+  <div class="hd-right">
+    <label>Date</label>
+    <input type="text" id="reportDate" placeholder="DD/MM/YYYY" onchange="autofillFromPreviousDay(false); calc()"/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 0 · OPENING AUTO-FILL                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">0</div>
+    <div class="sec-title">Daily Close Workflow + Opening Auto-Fill · روزانہ کلوزنگ ورک فلو</div>
+  </div>
+  <ol class="workflow-list">
+    <li>Enter date · تاریخ درج کریں</li>
+    <li>Auto-fill yesterday opening · پچھلی اوپننگ بھریں</li>
+    <li>Enter meter readings · میٹر ریڈنگ</li>
+    <li>Enter dip values · ڈِپ ویلیو</li>
+    <li>Enter deliveries/adjustments · ترسیل/ایڈجسٹمنٹ</li>
+    <li>Enter lube sales · لبریکنٹ سیل</li>
+    <li>Enter commission/income · کمیشن/آمدن</li>
+    <li>Classify expenses · خرچ کی درجہ بندی</li>
+    <li>Enter non-cash sales · غیر نقد فروخت</li>
+    <li>Enter recoveries · وصولی</li>
+    <li>Enter cash transfers · نقد ٹرانسفر</li>
+    <li>Enter actual cash · گنی ہوئی نقد</li>
+    <li>Review errors/warnings · غلطیاں/وارننگ</li>
+    <li>Save closing · کلوزنگ سیو</li>
+    <li>Generate PDF · پی ڈی ایف</li>
+    <li>Generate WhatsApp · واٹس ایپ</li>
+  </ol>
+  <div class="g g2">
+    <div class="lbl">Previous Day Source · پچھلے دن کا سورس</div>
+    <input type="text" id="autofill_status" class="c" readonly value="No saved closing loaded"/>
+  </div>
+  <div class="status-grid">
+    <div class="g g2">
+      <div class="lbl">Last Saved Date · آخری سیو تاریخ</div>
+      <input type="text" id="last_saved_date" class="c" readonly value="—"/>
+    </div>
+    <div class="g g2">
+      <div class="lbl">Saved At · سیو وقت</div>
+      <input type="text" id="last_saved_at" class="c" readonly value="—"/>
+    </div>
+    <div class="g g2">
+      <div class="lbl">Auto-Fill Mode · اوپننگ موڈ</div>
+      <input type="text" id="autofill_mode" class="c" readonly value="Manual / not restored"/>
+    </div>
+    <div class="g g2">
+      <div class="lbl">Validation Status · ویلیڈیشن</div>
+      <input type="text" id="validation_status" class="c" readonly value="Ready"/>
+    </div>
+  </div>
+  <div class="flow-status">
+    <button class="btn-s btn-sm" onclick="autofillFromPreviousDay(true)">Auto-Fill Opening Fields · اوپننگ بھریں</button>
+    <button class="btn-s btn-sm" onclick="saveDailyClose(false)">Save Closing for Next Day · کل کے لیے سیو کریں</button>
+    <button class="btn-s btn-sm" onclick="exportTodayClosingJson()">Export Today JSON · آج کا بیک اپ</button>
+    <button class="btn-s btn-sm" onclick="exportAllSavedDataJson()">Export All Local Data JSON · تمام لوکل بیک اپ</button>
+    <button class="btn-s btn-sm" onclick="clearSavedClosing()">Clear Saved Closing · سیو کلوزنگ صاف</button>
+  </div>
+  <p class="hint">Saves final cash, tank dips, closing stock, meter readings and summary-ready values. Next day these become opening cash, tank openings and meter openings.</p>
+  <p class="backup-note">JSON exports are local backups only; no backend is used. Keep regular backups so daily data is not trapped in one browser.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- DAILY MINI SUMMARY                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card mini-summary">
+  <div class="card-hdr">
+    <div class="sec-badge">✓</div>
+    <div class="sec-title">Daily Close Mini Summary · مختصر خلاصہ</div>
+  </div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Pump Gross Income · پمپ کل آمدن</div><input type="text" id="mini_pump_gross" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Pump Net After Pump Expenses · پمپ نیٹ</div><input type="text" id="mini_pump_net" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Total Non-Cash · کل غیر نقد</div><input type="text" id="mini_noncash" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">True Credit Recovery · اصل کریڈٹ وصولی</div><input type="text" id="mini_recovery" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Cash Inflows · دیگر نقد آمد</div><input type="text" id="mini_other_inflows" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Cash Transfers Out · بھیجی گئی نقد</div><input type="text" id="mini_transfers" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Bridge Out · مالک برج آؤٹ</div><input type="text" id="mini_owner_bridge" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Inter-Business Net · کاروباری نیٹ</div><input type="text" id="mini_interbiz_net" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Final Cash in Hand · آخری نقد</div><input type="text" id="mini_final_cash" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Combined Petrol Variation · کل پٹرول ویریئیشن</div><input type="text" id="mini_petrol_var" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Cash Difference · نقد فرق</div><input type="text" id="mini_cash_diff" class="c" readonly/></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 1 · METER READINGS                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">1</div>
+    <div class="sec-title">Meter Readings · میٹر ریڈنگ</div>
+    <span class="alert-pill" id="meterAlert">⚠ Meter Issue</span>
+  </div>
+
+  <!-- Petrol nozzles 1–8 -->
+  <div class="sub-lbl">Petrol Nozzles 1–8 (P1 / P2) · پٹرول نوزل</div>
+  <div class="g g6" style="margin-bottom:4px;">
+    <div></div><div></div>
+    <div class="col-h">Opening</div>
+    <div class="col-h">Closing</div>
+    <div class="col-h">Sale (L)</div>
+    <div class="col-h">Tank</div>
+  </div>
+  <!-- nozzles 1-8 hardcoded for mobile/WhatsApp compatibility -->
+  <div id="petrol-nozzles">
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 1</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P1</div>
+      <input type="number" id="n1_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n1_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n1_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 2</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P1</div>
+      <input type="number" id="n2_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n2_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n2_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 3</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P1</div>
+      <input type="number" id="n3_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n3_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n3_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 4</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P1</div>
+      <input type="number" id="n4_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n4_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n4_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 5</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P2</div>
+      <input type="number" id="n5_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n5_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n5_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 6</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P2</div>
+      <input type="number" id="n6_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n6_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n6_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 7</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P2</div>
+      <input type="number" id="n7_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n7_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n7_sale" class="c" readonly/>
+      <div></div>
+    </div>
+    <div class="g g6" style="margin-bottom:5px;">
+      <div class="lbl">Nozzle 8</div>
+      <div class="tag" style="background:#E8F0FF;border-color:#A8BFFF;color:#2244AA;font-size:10px;">P2</div>
+      <input type="number" id="n8_open" placeholder="0" oninput="calc()"/>
+      <input type="number" id="n8_close" placeholder="0" oninput="calc()"/>
+      <input type="text" id="n8_sale" class="c" readonly/>
+      <div></div>
+    </div>
+  </div>
+  <div class="tot g4" style="margin-top:8px;">
+    <div class="lbl">Petrol Total (litres)</div>
+    <input type="text" id="mt_pet_total" class="c" readonly placeholder="—"/>
+    <input type="text" id="mt_p1_alloc" class="c" readonly placeholder="P1 —"/>
+    <input type="text" id="mt_p2_alloc" class="c" readonly placeholder="P2 —"/>
+  </div>
+
+  <!-- Excellium nozzles 1B, 2B -->
+  <div class="sub-lbl" style="margin-top:14px;">Excellium Nozzles 1B · 2B (E1) · ایکسیلیم نوزل</div>
+  <div class="g g6" style="margin-bottom:4px;">
+    <div></div><div></div>
+    <div class="col-h">Opening</div>
+    <div class="col-h">Closing</div>
+    <div class="col-h">Sale (L)</div>
+    <div class="col-h">Tank</div>
+  </div>
+  <div class="g g6">
+    <div class="lbl">Nozzle 1B</div>
+    <div></div>
+    <input type="number" id="n1b_open" placeholder="0" oninput="calc()"/>
+    <input type="number" id="n1b_close" placeholder="0" oninput="calc()"/>
+    <input type="text" id="n1b_sale" class="c" readonly/>
+    <div class="tag e1">E1</div>
+  </div>
+  <div class="g g6">
+    <div class="lbl">Nozzle 2B</div>
+    <div></div>
+    <input type="number" id="n2b_open" placeholder="0" oninput="calc()"/>
+    <input type="number" id="n2b_close" placeholder="0" oninput="calc()"/>
+    <input type="text" id="n2b_sale" class="c" readonly/>
+    <div class="tag e1">E1</div>
+  </div>
+  <div class="tot g2">
+    <div class="lbl">Excellium Total (litres)</div>
+    <input type="text" id="mt_e1_total" class="c" readonly placeholder="—"/>
+  </div>
+
+  <!-- Diesel nozzles 3B, 4B -->
+  <div class="sub-lbl" style="margin-top:14px;">Diesel Nozzles 3B · 4B (D1) · ڈیزل نوزل</div>
+  <div class="g g6" style="margin-bottom:4px;">
+    <div></div><div></div>
+    <div class="col-h">Opening</div>
+    <div class="col-h">Closing</div>
+    <div class="col-h">Sale (L)</div>
+    <div class="col-h">Tank</div>
+  </div>
+  <div class="g g6">
+    <div class="lbl">Nozzle 3B</div>
+    <div></div>
+    <input type="number" id="n3b_open_meter" placeholder="0" oninput="calc()"/>
+    <input type="number" id="n3b_close_meter" placeholder="0" oninput="calc()"/>
+    <input type="text" id="n3b_sale_meter" class="c" readonly/>
+    <div class="tag d1">D1</div>
+  </div>
+  <div class="g g6">
+    <div class="lbl">Nozzle 4B</div>
+    <div></div>
+    <input type="number" id="n4b_open" placeholder="0" oninput="calc()"/>
+    <input type="number" id="n4b_close" placeholder="0" oninput="calc()"/>
+    <input type="text" id="n4b_sale" class="c" readonly/>
+    <div class="tag d1">D1</div>
+  </div>
+  <div class="tot g2">
+    <div class="lbl">Diesel Total (litres)</div>
+    <input type="text" id="mt_d1_total" class="c" readonly placeholder="—"/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 2 · FUEL SALES (auto-filled from meters)           -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">2</div>
+    <div class="sec-title">Fuel Sales · ایندھن کی فروخت</div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Litres auto-filled from meter readings. Nozzles 1–4 → P1, 5–8 → P2, 1B/2B → E1, 3B/4B → D1. Enter rates to calculate value. · لیٹر میٹر سے خودبخود آتے ہیں۔ صرف ریٹ درج کریں۔</p>
+  <div class="g g4" style="margin-bottom:4px;">
+    <div></div>
+    <div class="col-h">Litres Sold</div>
+    <div class="col-h">Rate (Rs/L)</div>
+    <div class="col-h">Value (Rs)</div>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Diesel (D1)</div>
+    <input type="text" id="d1_L" class="c" readonly/>
+    <input type="number" id="d1_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="d1_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Petrol P1</div>
+    <input type="text" id="p1_L" class="c" readonly/>
+    <input type="number" id="p1_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="p1_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Petrol P2</div>
+    <input type="text" id="p2_L" class="c" readonly/>
+    <input type="number" id="p2_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="p2_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Excellium (E1)</div>
+    <input type="text" id="e1_L" class="c" readonly/>
+    <input type="number" id="e1_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="e1_val" class="c" readonly/>
+  </div>
+  <div class="tot g4">
+    <div class="lbl">Total Petrol (P1+P2)</div>
+    <input type="text" id="pet_total_L" class="c" readonly/>
+    <div></div>
+    <input type="text" id="pet_total_val" class="c" readonly/>
+  </div>
+  <div class="tot g2" style="margin-top:4px;">
+    <div class="lbl">★ Total Fuel Sold</div>
+    <input type="text" id="total_fuel_L" class="c" readonly/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 3 · CLOSING STOCK (DIP)                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">3</div>
+    <div class="sec-title">Closing Stock — Dip Check · بند اسٹاک — ڈِپ چیک</div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Auto-filled from Section 10 closing dip. Capacities: P1=20,000 L · P2=20,000 L · D1=20,000 L · E1=25,000 L · سیکشن ۱۰ سے خودبخود آتا ہے۔</p>
+  <div class="g g2">
+    <div class="lbl">Diesel D1 <span style="font-weight:300;font-size:10px;">(max 20,000)</span></div>
+    <input type="text" id="d1_stock" class="c" readonly/>
+  </div>
+  <div id="d1_stock_hint" class="hint err" style="display:none;">⚠ D1 exceeds tank capacity of 20,000 L</div>
+  <div class="g g2">
+    <div class="lbl">Petrol P1 <span style="font-weight:300;font-size:10px;">(max 20,000)</span></div>
+    <input type="text" id="p1_stock" class="c" readonly/>
+  </div>
+  <div id="p1_stock_hint" class="hint err" style="display:none;">⚠ P1 exceeds tank capacity of 20,000 L</div>
+  <div class="g g2">
+    <div class="lbl">Petrol P2 <span style="font-weight:300;font-size:10px;">(max 20,000)</span></div>
+    <input type="text" id="p2_stock" class="c" readonly/>
+  </div>
+  <div id="p2_stock_hint" class="hint err" style="display:none;">⚠ P2 exceeds tank capacity of 20,000 L</div>
+  <div class="g g2">
+    <div class="lbl">Excellium E1 <span style="font-weight:300;font-size:10px;">(max 25,000)</span></div>
+    <input type="text" id="e1_stock" class="c" readonly/>
+  </div>
+  <div id="e1_stock_hint" class="hint err" style="display:none;">⚠ E1 exceeds tank capacity of 25,000 L</div>
+  <div class="tot g2" style="margin-top:8px;">
+    <div class="lbl">Total Petrol Stock (P1+P2)</div>
+    <input type="text" id="total_pet_stock" class="c" readonly/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 4 · DELIVERIES                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">4</div>
+    <div class="sec-title">Fuel Deliveries Received · ایندھن کی ترسیل</div>
+  </div>
+  <div class="g g4" style="margin-bottom:4px;">
+    <div></div>
+    <div class="col-h">Litres</div>
+    <div class="col-h">Rate (Rs/L)</div>
+    <div class="col-h">Value (Rs)</div>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Diesel → D1 · ڈیزل</div>
+    <input type="number" id="d1_del" placeholder="0" oninput="calc()"/>
+    <input type="number" id="d1_del_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="d1_del_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Petrol → P1 · پٹرول پی ون</div>
+    <input type="number" id="p1_del" placeholder="0" oninput="calc()"/>
+    <input type="number" id="p1_del_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="p1_del_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Petrol → P2 · پٹرول پی ٹو</div>
+    <input type="number" id="p2_del" placeholder="0" oninput="calc()"/>
+    <input type="number" id="p2_del_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="p2_del_val" class="c" readonly/>
+  </div>
+  <div class="g g4">
+    <div class="lbl">Excellium → E1 · ایکسیلیم</div>
+    <input type="number" id="e1_del" placeholder="0" oninput="calc()"/>
+    <input type="number" id="e1_del_rate" placeholder="0" oninput="calc()"/>
+    <input type="text" id="e1_del_val" class="c" readonly/>
+  </div>
+  <hr class="dv"/>
+  <p class="hint" style="margin-bottom:6px;">Delivery adjustments per tank (short = negative, gain = positive) · فی ٹینک ایڈجسٹمنٹ (کمی منفی، اضافہ مثبت)</p>
+  <div class="g g4">
+    <div class="lbl">D1 Adjustment · D1 ایڈجسٹمنٹ</div>
+    <input type="number" id="d1_adj" placeholder="0" oninput="calc()"/>
+    <div></div><div></div>
+  </div>
+  <div class="g g4">
+    <div class="lbl">P1 Adjustment · P1 ایڈجسٹمنٹ</div>
+    <input type="number" id="p1_adj" placeholder="0" oninput="calc()"/>
+    <div></div><div></div>
+  </div>
+  <div class="g g4">
+    <div class="lbl">P2 Adjustment · P2 ایڈجسٹمنٹ</div>
+    <input type="number" id="p2_adj" placeholder="0" oninput="calc()"/>
+    <div></div><div></div>
+  </div>
+  <div class="g g4">
+    <div class="lbl">E1 Adjustment · E1 ایڈجسٹمنٹ</div>
+    <input type="number" id="e1_adj" placeholder="0" oninput="calc()"/>
+    <div></div><div></div>
+  </div>
+  <div class="tot g2">
+    <div class="lbl">Total Litres Received · کل لیٹر موصول</div>
+    <input type="text" id="total_del_L" class="c" readonly/>
+  </div>
+  <div class="tot g2" style="margin-top:4px;">
+    <div class="lbl">Total Purchase Value · کل خریداری</div>
+    <input type="text" id="total_del_val" class="c" readonly/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 5 · LUBRICANTS                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">5</div>
+    <div class="sec-title">Lubricant Sales · لبریکنٹ فروخت</div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Select product, then enter qty and rate. · آئٹم منتخب کریں پھر تعداد اور ریٹ درج کریں۔</p>
+  <div style="overflow-x:auto;">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th style="min-width:200px;">Product · آئٹم</th>
+          <th style="min-width:90px;">Qty · تعداد</th>
+          <th style="min-width:110px;">Rate (Rs)</th>
+          <th style="min-width:120px;">Value (Rs)</th>
+        </tr>
+      </thead>
+      <tbody id="lub-body">
+        <tr>
+          <td><select class="lub-prod" onchange="calc()">
+            <option value="">— Select Product —</option>
+            <option>0.7L Mobil Oil</option>
+            <option>1L Mobil Oil</option>
+            <option>3L Mobil Oil 20/50</option>
+            <option>3L Mobil Oil 10/40</option>
+            <option>3L Mobil Oil 5/30</option>
+            <option>4L Mobil Oil 10/40</option>
+            <option>4L Mobil Oil 20/50</option>
+            <option>10L Mobil Oil 20/50</option>
+            <option>4L Mobil Oil 5/30</option>
+            <option>Gear Oil 1L</option>
+            <option>Loose Oil · کھلا تیل</option>
+            <option>Other Product · دیگر آئٹم</option>
+          </select></td>
+          <td><input type="number" class="lub-qty" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="lub-rate" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="lub-val c" readonly/></td>
+        </tr>
+        <tr>
+          <td><select class="lub-prod" onchange="calc()">
+            <option value="">— Select Product —</option>
+            <option>0.7L Mobil Oil</option>
+            <option>1L Mobil Oil</option>
+            <option>3L Mobil Oil 20/50</option>
+            <option>3L Mobil Oil 10/40</option>
+            <option>3L Mobil Oil 5/30</option>
+            <option>4L Mobil Oil 10/40</option>
+            <option>4L Mobil Oil 20/50</option>
+            <option>10L Mobil Oil 20/50</option>
+            <option>4L Mobil Oil 5/30</option>
+            <option>Gear Oil 1L</option>
+            <option>Loose Oil · کھلا تیل</option>
+            <option>Other Product · دیگر آئٹم</option>
+          </select></td>
+          <td><input type="number" class="lub-qty" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="lub-rate" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="lub-val c" readonly/></td>
+        </tr>
+        <tr>
+          <td><select class="lub-prod" onchange="calc()">
+            <option value="">— Select Product —</option>
+            <option>0.7L Mobil Oil</option>
+            <option>1L Mobil Oil</option>
+            <option>3L Mobil Oil 20/50</option>
+            <option>3L Mobil Oil 10/40</option>
+            <option>3L Mobil Oil 5/30</option>
+            <option>4L Mobil Oil 10/40</option>
+            <option>4L Mobil Oil 20/50</option>
+            <option>10L Mobil Oil 20/50</option>
+            <option>4L Mobil Oil 5/30</option>
+            <option>Gear Oil 1L</option>
+            <option>Loose Oil · کھلا تیل</option>
+            <option>Other Product · دیگر آئٹم</option>
+          </select></td>
+          <td><input type="number" class="lub-qty" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="lub-rate" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="lub-val c" readonly/></td>
+        </tr>
+        <tr>
+          <td><select class="lub-prod" onchange="calc()">
+            <option value="">— Select Product —</option>
+            <option>0.7L Mobil Oil</option>
+            <option>1L Mobil Oil</option>
+            <option>3L Mobil Oil 20/50</option>
+            <option>3L Mobil Oil 10/40</option>
+            <option>3L Mobil Oil 5/30</option>
+            <option>4L Mobil Oil 10/40</option>
+            <option>4L Mobil Oil 20/50</option>
+            <option>10L Mobil Oil 20/50</option>
+            <option>4L Mobil Oil 5/30</option>
+            <option>Gear Oil 1L</option>
+            <option>Loose Oil · کھلا تیل</option>
+            <option>Other Product · دیگر آئٹم</option>
+          </select></td>
+          <td><input type="number" class="lub-qty" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="lub-rate" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="lub-val c" readonly/></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="btn-s btn-sm" onclick="addLubRow()">+ Add Product · آئٹم شامل کریں</button>
+  <div class="tot g2" style="margin-top:8px;"><div class="lbl">Total Lubricant Sales · کل لبریکنٹ فروخت</div><input type="text" id="total_lub" class="c" readonly/></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 6 · PUMP SALES / INCOME                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">6</div>
+    <div class="sec-title">Pump Sales / Income · پمپ سیلز / آمدن</div>
+  </div>
+  <div class="g g2"><div class="lbl">Diesel Sales · ڈیزل فروخت</div><input type="text" id="g_diesel" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Petrol Sales (P1+P2) · پٹرول فروخت</div><input type="text" id="g_petrol" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Excellium Sales · ایکسیلیم فروخت</div><input type="text" id="g_excel" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Lubricant Sales · لبریکنٹ فروخت</div><input type="text" id="g_lub" class="c" readonly/></div>
+  <p class="hint" style="margin-bottom:8px;">Fuel sales already include all payment modes. Do not add JazzCash or Infini sale again here. Only enter Infini commission and extra income below. · فیول سیلز میں تمام ادائیگی کے طریقے پہلے ہی شامل ہوتے ہیں۔ جازکیش یا انفینی سیل دوبارہ یہاں درج نہ کریں۔</p>
+  <div class="g g2"><div class="lbl">Infini Card Commission · انفینی کارڈ کمیشن <span style="font-size:10px;color:var(--green);">(cash income · نقد آمدن)</span></div><input type="number" id="infini_commission" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Fines Collected · جرمانہ وصولی</div><input type="number" id="fines_collected" placeholder="0" oninput="calc()"/></div>
+  <div class="g g3"><input type="text" id="other_income_name" placeholder="Other Income Name · دیگر آمدن کا نام"/><input type="number" id="other_income_amount" placeholder="Other Income (Rs) · دیگر آمدن" oninput="calc()"/><div></div></div>
+  <div class="tot g2"><div class="lbl">★ Pump Gross Income · پمپ کل آمدن</div><input type="text" id="gross_total" class="c" readonly/></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 7 · EXPENSE CLASSIFICATION                          -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">7</div>
+    <div class="sec-title">Pump Expense Classification · پمپ خرچ کی درجہ بندی</div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Use this only for cash expenses paid from the drawer. Alfalah deposits, owner-account transfers and Parco fuel-supply payments belong in Section 8 cash transfers. · پمپ خرچ پمپ کارکردگی کو متاثر کرتا ہے؛ ٹرانسفر/پارکو ادائیگی نیچے نقد ٹرانسفر میں جائے۔</p>
+  <div class="g g4" style="margin-bottom:4px;">
+    <div class="col-h">Description</div>
+    <div class="col-h">Amount</div>
+    <div class="col-h">Category</div>
+    <div></div>
+  </div>
+  <div id="exp-rows">
+    <div class="g g4 exp-row"><input type="text" class="en" list="expense_presets" placeholder="Description · تفصیل"/><input type="number" class="ea" placeholder="Amount (Rs) · رقم" oninput="calc()"/><select class="ec" onchange="calc()"><option value="">— Select Category —</option><option value="pump">Pump Expense · پمپ خرچ</option><option value="drawer">Other Business Expense · دوسرا کاروبار خرچ</option></select><div></div></div>
+    <div class="g g4 exp-row"><input type="text" class="en" list="expense_presets" placeholder="Description · تفصیل"/><input type="number" class="ea" placeholder="Amount (Rs) · رقم" oninput="calc()"/><select class="ec" onchange="calc()"><option value="">— Select Category —</option><option value="pump">Pump Expense · پمپ خرچ</option><option value="drawer">Other Business Expense · دوسرا کاروبار خرچ</option></select><div></div></div>
+    <div class="g g4 exp-row"><input type="text" class="en" list="expense_presets" placeholder="Description · تفصیل"/><input type="number" class="ea" placeholder="Amount (Rs) · رقم" oninput="calc()"/><select class="ec" onchange="calc()"><option value="">— Select Category —</option><option value="pump">Pump Expense · پمپ خرچ</option><option value="drawer">Other Business Expense · دوسرا کاروبار خرچ</option></select><div></div></div>
+  </div>
+  <datalist id="expense_presets">
+    <option value="Tea"></option>
+    <option value="Office Tea"></option>
+    <option value="Bike Petrol"></option>
+    <option value="Mobile"></option>
+    <option value="Oil Discount"></option>
+    <option value="Salary"></option>
+    <option value="House Staff"></option>
+    <option value="Car Expense"></option>
+    <option value="Medicine"></option>
+    <option value="Other"></option>
+  </datalist>
+  <button class="btn-s btn-sm" onclick="addExpRow()">+ Add Row · قطار شامل کریں</button>
+  <div class="tot g2" style="margin-top:8px;"><div class="lbl">Pump Expenses · پمپ خرچ</div><input type="text" id="pump_exp_total" class="c" readonly/></div>
+  <div class="tot g2" style="margin-top:4px;"><div class="lbl">Other Business Expenses · دوسرا کاروبار خرچ</div><input type="text" id="drawer_exp_total" class="c" readonly/></div>
+  <div class="tot g2" style="margin-top:4px;"><div class="lbl">Total Cash Expenses · کل نقد خرچ</div><input type="text" id="total_exp" class="c" readonly/></div>
+  <div class="tot g2" style="margin-top:4px;"><div class="lbl">★ Pump Net After Pump Expenses · پمپ نیٹ</div><input type="text" id="pump_net" class="c" readonly/></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 8 · CARDS & CASH                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">8</div>
+    <div class="sec-title">Drawer Reconciliation · نقد دراز ملاپ</div>
+  </div>
+  <div class="credit-warn">
+    <div class="cw-en">⚠ Enter JazzCash, Infini Card sale and bank cards only in Non-Cash Sales below. Do not add them again in Gross Sales. Infini Card Commission is cash income and stays in Gross Sales.</div>
+    <span class="cw-ur">⚠ جازکیش، انفینی کارڈ سیل اور بینک کارڈز صرف نیچے غیر نقد فروخت میں درج کریں۔ انہیں دوبارہ گراس سیلز میں شامل نہ کریں۔ انفینی کارڈ کمیشن نقد آمدن ہے اور گراس سیلز میں رہے گا۔</span>
+  </div>
+  <div class="sub-lbl">Non-Cash Sales · غیر نقد فروخت</div>
+  <div class="g g2"><div class="lbl">HBL Card · ایچ بی ایل کارڈ</div><input type="number" id="hbl" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Alfalah Card · الفلاح کارڈ</div><input type="number" id="alfalah" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">JazzCash Sale · جاز کیش سیل <span style="font-size:10px;color:var(--muted);">(non-cash payment mode)</span></div><input type="number" id="jazzcash_sale" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Infini Card Sale · انفینی کارڈ سیل <span style="font-size:10px;color:var(--muted);">(Parco ledger · non-cash)</span></div><input type="number" id="infini_sale" placeholder="0" oninput="calc()"/></div>
+  <p class="hint">Infini Card Sale = Parco ledger credit / non-cash. Infini Card Commission = cash income. Do not put Infini sale in transfers unless actual cash moved. · انفینی سیل غیر نقد ہے؛ انفینی کمیشن نقد آمدن ہے۔</p>
+  <div class="g g2"><div class="lbl">Today Credit Sales · آج کی ادھار فروخت</div><input type="number" id="credit_today" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Other Non-Cash Adjustment · دیگر غیر نقد ایڈجسٹمنٹ</div><input type="number" id="other_noncash" placeholder="0" oninput="calc()"/></div>
+  <div class="tot g2"><div class="lbl">Total Non-Cash · کل غیر نقد</div><input type="text" id="total_noncash" class="c" readonly/></div>
+
+  <hr class="dv"/>
+  <div class="sub-lbl">Cash Control · نقد کنٹرول</div>
+  <div class="g g2"><div class="lbl">Start Cash · شروع کی نقد</div><input type="number" id="opening_float" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Outside Cash in Drawer · دراز میں دوسری نقد</div><input type="number" id="external_cash" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Pump Cash Before Expenses · خرچ سے پہلے پمپ نقد</div><input type="text" id="pump_cash_before_exp" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Drawer Cash After Expenses · خرچ کے بعد دراز نقد</div><input type="text" id="op_cash" class="c" readonly/></div>
+  <p class="hint">Drawer cash after expenses = Pump gross income − non-cash sales − all cash expenses. Pump net only subtracts pump expenses. · دراز نقد میں تمام نقد خرچ منفی ہوتے ہیں؛ پمپ نیٹ میں صرف پمپ خرچ منفی ہوتا ہے۔</p>
+  <div class="g g2" style="margin-top:6px;"><div class="lbl">True Credit Recovery Cash · اصل کریڈٹ وصولی نقد</div><input type="text" id="rec_cash_total" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Other Non-Customer Cash Inflows · دیگر غیر گاہک نقد آمد</div><input type="text" id="other_cash_in_total" class="c" readonly/></div>
+  <div class="g g2"><div class="lbl">Alfalah/Card Deposit Quick Entry · بینک جمع <span style="font-size:10px;color:var(--muted);">(if not listed below)</span></div><input type="number" id="cash_deposit" placeholder="0" oninput="calc()"/></div>
+  <div class="g g2"><div class="lbl">Cash Removed Quick Entry · نکالی گئی نقد <span style="font-size:10px;color:var(--muted);">(if not listed below)</span></div><input type="number" id="owner_draw" placeholder="0" oninput="calc()"/></div>
+
+  <div class="sub-lbl" style="margin-top:10px;">Other Cash Inflows / Non-Customer Receipts · دیگر نقد آمد / غیر گاہک رسید</div>
+  <p class="hint">Use this for bridge routing, business repayments, rental income and other non-customer receipts. Do not put these in credit recovery unless they came from a real credit sale. · برج، سواڈ واپسی، کرایہ یا غیر گاہک آمد یہاں درج کریں۔</p>
+  <div style="overflow-x:auto;">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th style="min-width:160px;">Type · قسم</th>
+          <th style="min-width:145px;">Source / Name · سورس</th>
+          <th style="min-width:90px;">Cash · نقد</th>
+          <th style="min-width:95px;">Transfer · ٹرانسفر</th>
+          <th style="min-width:100px;">Total · کل</th>
+          <th style="min-width:150px;">Notes · نوٹ</th>
+        </tr>
+      </thead>
+      <tbody id="otherin-body">
+        <tr>
+          <td><select class="oi-type" onchange="calc()">
+            <option value="">— Select Type —</option>
+            <option>Owner Bridge Transfer In</option>
+            <option>Inter-Business Recovery In</option>
+            <option>Rental / Side Income</option>
+            <option>Other Income Receipt</option>
+            <option>Other Non-Customer Receipt</option>
+          </select></td>
+          <td><input type="text" class="oi-source" placeholder="Source / name · سورس" oninput="calc()"/></td>
+          <td><input type="number" class="oi-cash" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="oi-bank" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="oi-total c" readonly/></td>
+          <td><input type="text" class="oi-note" placeholder="Note · نوٹ"/></td>
+        </tr>
+        <tr>
+          <td><select class="oi-type" onchange="calc()">
+            <option value="">— Select Type —</option>
+            <option>Owner Bridge Transfer In</option>
+            <option>Inter-Business Recovery In</option>
+            <option>Rental / Side Income</option>
+            <option>Other Income Receipt</option>
+            <option>Other Non-Customer Receipt</option>
+          </select></td>
+          <td><input type="text" class="oi-source" placeholder="Source / name · سورس" oninput="calc()"/></td>
+          <td><input type="number" class="oi-cash" placeholder="0" oninput="calc()"/></td>
+          <td><input type="number" class="oi-bank" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="oi-total c" readonly/></td>
+          <td><input type="text" class="oi-note" placeholder="Note · نوٹ"/></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="btn-s btn-sm" onclick="addOtherInRow()">+ Add Non-Customer Receipt · غیر گاہک رسید شامل کریں</button>
+  <div class="summary-row" style="margin-top:8px;">
+    <div class="tot g2"><div class="lbl">Other Cash Inflows Total · دیگر نقد آمد کل</div><input type="text" id="other_in_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Cash Inflows - Cash Only · صرف نقد آمد</div><input type="text" id="other_cash_only_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Bridge Transfer In · مالک برج اِن</div><input type="text" id="other_owner_bridge_in_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Inter-Business Recovery In · کاروباری واپسی</div><input type="text" id="other_interbiz_recovery_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Rental / Side Income · کرایہ / سائیڈ آمدن</div><input type="text" id="other_rental_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Non-Customer Receipt · دیگر رسید</div><input type="text" id="other_receipt_total" class="c" readonly/></div>
+  </div>
+
+  <div class="sub-lbl" style="margin-top:10px;">Cash Transfers / Fuel Payment Flow · نقد ٹرانسفر / فیول ادائیگی</div>
+  <p class="hint">Use Standard Chartered mainly for Parco fuel-supply payments. Owner bridge out and inter-business advances belong here as outflows; their returns belong in Other Cash Inflows above. If the same money is routed through owner account to SCB, do not enter the same drawer cash twice; use the note to show the route. · آؤٹ فلو یہاں، واپسی اوپر دیگر نقد آمد میں درج کریں۔ ایک ہی رقم دوبارہ درج نہ کریں۔</p>
+  <div style="overflow-x:auto;">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th style="min-width:140px;">Type · قسم</th>
+          <th style="min-width:150px;">Sent To · کہاں بھیجی</th>
+          <th style="min-width:105px;">Amount · رقم</th>
+          <th style="min-width:150px;">Notes · نوٹ</th>
+        </tr>
+      </thead>
+      <tbody id="cashmove-body">
+        <tr>
+          <td><select class="cm-cat" onchange="calc()"><option value="">— Select Type —</option><option>Alfalah Deposit / Card Settlement</option><option>Fuel Supply Payment to Parco (SCB)</option><option>Owner Account Transfer</option><option>Owner Bridge Transfer Out</option><option>Inter-Business Advance Out</option><option>Other Business Transfer</option><option>Customer / Ledger Transfer</option><option>Other Cash Transfer</option></select></td>
+          <td><select class="cm-dest" onchange="calc()">
+            <option value="">— Select Destination —</option>
+            <option>Alfalah Bank</option>
+            <option>Standard Chartered</option>
+            <option>Waleed Bank / Owner</option>
+            <option>Other</option>
+          </select></td>
+          <td><input type="number" class="cm-amt" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="cm-note" placeholder="Note · نوٹ"/></td>
+        </tr>
+        <tr>
+          <td><select class="cm-cat" onchange="calc()"><option value="">— Select Type —</option><option>Alfalah Deposit / Card Settlement</option><option>Fuel Supply Payment to Parco (SCB)</option><option>Owner Account Transfer</option><option>Owner Bridge Transfer Out</option><option>Inter-Business Advance Out</option><option>Other Business Transfer</option><option>Customer / Ledger Transfer</option><option>Other Cash Transfer</option></select></td>
+          <td><select class="cm-dest" onchange="calc()">
+            <option value="">— Select Destination —</option>
+            <option>Alfalah Bank</option>
+            <option>Standard Chartered</option>
+            <option>Waleed Bank / Owner</option>
+            <option>Other</option>
+          </select></td>
+          <td><input type="number" class="cm-amt" placeholder="0" oninput="calc()"/></td>
+          <td><input type="text" class="cm-note" placeholder="Note · نوٹ"/></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="btn-s btn-sm" onclick="addCashMoveRow()">+ Add Cash Movement · قطار شامل کریں</button>
+  <div class="tot g2" style="margin-top:8px;"><div class="lbl">Cash Transfers Out Total · کل بھیجی گئی نقد</div><input type="text" id="bridge_cash_out" class="c" readonly/></div>
+  <div class="sub-lbl">Cash Transfer Totals · نقد ٹرانسفر ٹوٹل</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Alfalah Deposit / Card Settlement · الفلاح جمع</div><input type="text" id="bridge_bank_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Fuel Supply Payment to Parco (SCB) · پارکو فیول ادائیگی</div><input type="text" id="bridge_parco_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Account Transfer · مالک اکاؤنٹ ٹرانسفر</div><input type="text" id="bridge_owner_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Bridge Transfer Out · مالک برج آؤٹ</div><input type="text" id="bridge_owner_bridge_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Inter-Business Advance Out · کاروباری ایڈوانس آؤٹ</div><input type="text" id="bridge_interbiz_adv_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Business Transfer · دوسرا کاروبار ٹرانسفر</div><input type="text" id="bridge_otherbiz_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Customer / Ledger Transfer · گاہک / لیجر</div><input type="text" id="bridge_customer_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Cash Transfer · دیگر</div><input type="text" id="bridge_other_total" class="c" readonly/></div>
+  </div>
+
+  <div class="tot g2" style="margin-top:6px;"><div class="lbl">Expected Cash in Hand · متوقع نقد</div><input type="text" id="expected_cash" class="c" readonly/></div>
+  <div class="g g2" style="margin-top:6px;"><div class="lbl">Actual Cash Counted · گنی گئی نقد</div><input type="number" id="actual_cash" placeholder="0" oninput="calc()"/></div>
+  <div class="tot g2"><div class="lbl">Cash Difference · نقد فرق</div><input type="text" id="cash_diff" class="c" readonly/></div>
+  <div class="tot g2" style="margin-top:6px;"><div class="lbl">★ Final Cash in Hand · آخری نقد</div><input type="text" id="total_cash" class="c" readonly/></div>
+
+  <hr class="dv"/>
+  <div class="sub-lbl">True Credit Recovery by Mode · اصل کریڈٹ وصولی کی قسم</div>
+  <div class="g g3">
+    <div class="lbl">Cheque Recovery · چیک وصولی</div>
+    <input type="text" id="rec_cheq_total" class="c" readonly/>
+    <div></div>
+  </div>
+  <div class="g g3">
+    <div class="lbl">Transfer Recovery · ٹرانسفر وصولی</div>
+    <input type="text" id="rec_bank_total" class="c" readonly/>
+    <div></div>
+  </div>
+  <div class="tot g2"><div class="lbl">True Credit Recovery Total · اصل کریڈٹ وصولی کل</div><input type="text" id="total_rec_all" class="c" readonly/></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 9 · CREDIT RECOVERY                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">9</div>
+    <div class="sec-title">True Credit Recovery from Customers · اصل کریڈٹ گاہک وصولی</div>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Use this only for real credit customers / parties where fuel or lube was sold on credit. Owner bridge, Swaad advances, car wash rent and other side income belong in Section 8 Other Cash Inflows. · یہ صرف اصل کریڈٹ سیل کی وصولی کے لیے ہے۔</p>
+  <div style="overflow-x:auto;">
+    <table class="rt">
+      <thead>
+        <tr>
+          <th style="min-width:140px;">Customer · گاہک</th>
+          <th style="min-width:100px;">Cash · نقد</th>
+          <th style="min-width:100px;">Cheque · چیک</th>
+          <th style="min-width:100px;">Transfer · ٹرانسفر</th>
+          <th style="min-width:100px;">Total · کل</th>
+        </tr>
+      </thead>
+      <tbody id="rec-body"></tbody>
+      <tfoot>
+        <tr>
+          <td><strong>TOTALS · کل</strong></td>
+          <td id="ft-cash">Rs 0</td>
+          <td id="ft-cheq">Rs 0</td>
+          <td id="ft-bank">Rs 0</td>
+          <td id="ft-total">Rs 0</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <button class="btn-s btn-sm" onclick="addRecRow()">+ Add Customer · گاہک شامل کریں</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 10 · TANK VARIATION                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr">
+    <div class="sec-badge">10</div>
+    <div class="sec-title">Tank Variation / Dip Log · ٹینک ویریئیشن / ڈِپ لاگ</div>
+    <span class="alert-pill" id="tankAlert">⚠ Review Tank Trend · ٹینک ٹرینڈ دیکھیں</span>
+  </div>
+  <p class="hint" style="margin-bottom:8px;">Daily tank gain/loss is logged for summer temperature and dip movement. Green = up to 50 L · Amber = over 50 L · Red = over 150 L. Monthly trend is the management view.</p>
+  <div style="overflow-x:auto;">
+    <div class="g g5" style="margin-bottom:4px;">
+      <div></div>
+      <div class="col-h">Opening · ابتداء</div>
+      <div class="col-h">Del + Adj · ترسیل</div>
+      <div class="col-h">Expected · متوقع</div>
+      <div class="col-h">Dip Actual · ڈِپ</div>
+    </div>
+    <!-- D1 -->
+    <div class="g g5">
+      <div class="lbl">Diesel D1 · ڈیزل</div>
+      <input type="number" id="tk_d1_open" placeholder="0" oninput="calc()"/>
+      <input type="text" id="tk_d1_in" class="c" readonly/>
+      <input type="text" id="tk_d1_exp" class="c" readonly/>
+      <input type="number" id="tk_d1_dip" placeholder="0" oninput="calc()"/>
+    </div>
+    <div class="g g2" style="margin-bottom:4px;">
+      <div class="lbl" style="padding-left:4px;color:var(--red-dk);font-size:11px;">D1 Variation</div>
+      <input type="text" id="var_d1" class="c" readonly/>
+    </div>
+    <!-- P1 -->
+    <div class="g g5">
+      <div class="lbl">Petrol P1 · پٹرول پی ون</div>
+      <input type="number" id="tk_p1_open" placeholder="0" oninput="calc()"/>
+      <input type="text" id="tk_p1_in" class="c" readonly/>
+      <input type="text" id="tk_p1_exp" class="c" readonly/>
+      <input type="number" id="tk_p1_dip" placeholder="0" oninput="calc()"/>
+    </div>
+    <div class="g g2" style="margin-bottom:4px;">
+      <div class="lbl" style="padding-left:4px;color:var(--red-dk);font-size:11px;">P1 Variation</div>
+      <input type="text" id="var_p1" class="c" readonly/>
+    </div>
+    <!-- P2 -->
+    <div class="g g5">
+      <div class="lbl">Petrol P2 · پٹرول پی ٹو</div>
+      <input type="number" id="tk_p2_open" placeholder="0" oninput="calc()"/>
+      <input type="text" id="tk_p2_in" class="c" readonly/>
+      <input type="text" id="tk_p2_exp" class="c" readonly/>
+      <input type="number" id="tk_p2_dip" placeholder="0" oninput="calc()"/>
+    </div>
+    <div class="g g2" style="margin-bottom:4px;">
+      <div class="lbl" style="padding-left:4px;color:var(--red-dk);font-size:11px;">P2 Variation</div>
+      <input type="text" id="var_p2" class="c" readonly/>
+    </div>
+    <!-- E1 -->
+    <div class="g g5">
+      <div class="lbl">Excellium E1 · ایکسیلیم</div>
+      <input type="number" id="tk_e1_open" placeholder="0" oninput="calc()"/>
+      <input type="text" id="tk_e1_in" class="c" readonly/>
+      <input type="text" id="tk_e1_exp" class="c" readonly/>
+      <input type="number" id="tk_e1_dip" placeholder="0" oninput="calc()"/>
+    </div>
+    <div class="g g2" style="margin-bottom:4px;">
+      <div class="lbl" style="padding-left:4px;color:var(--red-dk);font-size:11px;">E1 Variation</div>
+      <input type="text" id="var_e1" class="c" readonly/>
+    </div>
+  </div>
+  <div class="tot g2" style="margin-top:6px;">
+    <div class="lbl">Combined Petrol Var (P1+P2) · کل پٹرول ویریئیشن</div>
+    <input type="text" id="var_pet_combined" class="c" readonly/>
+  </div>
+  <hr class="dv"/>
+  <div class="sub-lbl">Month-to-Date Tank Behaviour · ماہانہ ٹینک ٹرینڈ</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">MTD Diesel D1 · ماہانہ ڈیزل</div><input type="text" id="mtd_d1_var" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Petrol P1 · ماہانہ پی ون</div><input type="text" id="mtd_p1_var" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Petrol P2 · ماہانہ پی ٹو</div><input type="text" id="mtd_p2_var" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Petrol Total · ماہانہ پٹرول</div><input type="text" id="mtd_pet_var" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Excellium E1 · ماہانہ ایکسیلیم</div><input type="text" id="mtd_e1_var" class="c" readonly/></div>
+  </div>
+  <p class="hint">MTD totals use saved reports in this browser plus today's current values. A monthly gain can be normal in summer; large losses need attention.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SECTION 11 · END REPORT SUMMARY                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="card page-break-before">
+  <div class="card-hdr">
+    <div class="sec-badge">11</div>
+    <div class="sec-title">End-of-Day Management Summary · دن کے اختتام کا خلاصہ</div>
+  </div>
+  <div class="sub-lbl">Pump Result · پمپ نتیجہ</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Pump Gross Income · پمپ کل آمدن</div><input type="text" id="sum_pump_gross" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Pump Expenses · پمپ خرچ</div><input type="text" id="sum_pump_exp" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Pump Net Result · پمپ نیٹ</div><input type="text" id="sum_pump_net" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Business Expense · دوسرا کاروبار</div><input type="text" id="sum_drawer_exp" class="c" readonly/></div>
+  </div>
+
+  <div class="sub-lbl">Drawer Result · نقد دراز نتیجہ</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Opening Cash · شروع کی نقد</div><input type="text" id="sum_cash_start" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Pump Cash After Expenses · خرچ کے بعد پمپ نقد</div><input type="text" id="sum_drawer_after_exp" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">True Credit Recovery Cash · اصل کریڈٹ وصولی نقد</div><input type="text" id="sum_recovery_cash" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Cash Inflows · دیگر نقد آمد</div><input type="text" id="sum_other_cash_in" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Inflows Total · دیگر آمد کل</div><input type="text" id="sum_other_in_total" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Cash Transfers Out · بھیجی گئی نقد</div><input type="text" id="sum_bridge_out" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Expected Cash · متوقع نقد</div><input type="text" id="sum_expected_cash" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Actual Cash Counted · گنی گئی نقد</div><input type="text" id="sum_actual_cash" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Cash Difference · نقد فرق</div><input type="text" id="sum_cash_diff" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Final Cash in Hand · آخری نقد</div><input type="text" id="sum_final_cash" class="c" readonly/></div>
+  </div>
+
+  <div class="sub-lbl">Cash Transfer Breakdown · نقد ٹرانسفر تفصیل</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Alfalah Deposit / Card Settlement · الفلاح جمع</div><input type="text" id="sum_bridge_bank" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Fuel Supply Payment to Parco (SCB) · پارکو فیول ادائیگی</div><input type="text" id="sum_bridge_parco" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Account Transfer · مالک اکاؤنٹ ٹرانسفر</div><input type="text" id="sum_bridge_owner" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Owner Bridge Transfer Out · مالک برج آؤٹ</div><input type="text" id="sum_bridge_owner_bridge" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Inter-Business Advance Out · کاروباری ایڈوانس</div><input type="text" id="sum_bridge_interbiz_adv" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Business Transfer · دوسرا کاروبار</div><input type="text" id="sum_bridge_otherbiz" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Customer / Ledger Transfer · گاہک / لیجر</div><input type="text" id="sum_bridge_customer" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Cash Transfer · دیگر</div><input type="text" id="sum_bridge_other" class="c" readonly/></div>
+  </div>
+
+  <div class="sub-lbl">Other Cash Inflows / Non-Customer Receipts · دیگر نقد آمد</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Owner Bridge Transfer In · مالک برج اِن</div><input type="text" id="sum_other_owner_bridge_in" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Inter-Business Recovery In · کاروباری واپسی</div><input type="text" id="sum_other_interbiz_recovery" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Rental / Side Income · کرایہ / سائیڈ آمدن</div><input type="text" id="sum_other_rental" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Other Non-Customer Receipt · دیگر رسید</div><input type="text" id="sum_other_receipt" class="c" readonly/></div>
+  </div>
+
+  <div class="sub-lbl">Tank Behaviour · ٹینک ٹرینڈ</div>
+  <div class="summary-row">
+    <div class="tot g2"><div class="lbl">Today Diesel D1 · آج ڈیزل</div><input type="text" id="sum_tank_today_d1" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">Today Petrol Total · آج پٹرول</div><input type="text" id="sum_tank_today_pet" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Diesel D1 · ماہانہ ڈیزل</div><input type="text" id="sum_tank_mtd_d1" class="c" readonly/></div>
+    <div class="tot g2"><div class="lbl">MTD Petrol Total · ماہانہ پٹرول</div><input type="text" id="sum_tank_mtd_pet" class="c" readonly/></div>
+  </div>
+</div>
+
+<!-- Review notes panel -->
+<div id="val-notes">
+  <div class="val-section" id="hard-section">
+    <h4 class="hard-title">Hard Errors - must fix before Save / PDF / WhatsApp · لازمی درست کریں</h4>
+    <ul id="hard-list" class="hard-list"></ul>
+  </div>
+  <div class="val-section" id="warn-section">
+    <h4 class="warn-title">Warnings - review before closing · جائزہ وارننگ</h4>
+    <ul id="warn-list" class="warn-list"></ul>
+  </div>
+</div>
+
+<div class="btn-bar">
+  <button class="btn-p" onclick="saveDailyClose(false)">💾 Save Closing · کلوزنگ سیو</button>
+  <button class="btn-s" onclick="generatePDF()">🧾 Generate PDF Report · پی ڈی ایف</button>
+  <button class="btn-s" onclick="generateWA()">📋 Generate WhatsApp Report · واٹس ایپ رپورٹ</button>
+  <button class="btn-s" onclick="exportTodayClosingJson()">⬇ Export Today JSON · آج کا بیک اپ</button>
+  <button class="btn-s" onclick="exportAllSavedDataJson()">⬇ Export All Data JSON · تمام بیک اپ</button>
+  <button class="btn-s" onclick="resetAll()">🗑 Clear / Reset · صاف کریں</button>
+</div>
+
+<!-- WA PREVIEW -->
+<div class="wa-wrap" id="waWrap">
+  <div class="wa-lbl">📱 WhatsApp Report — Ready to Copy · کاپی کے لیے تیار</div>
+  <div class="wa-txt" id="waText"></div>
+  <button class="copy-btn" onclick="copyWA()">📋 Copy to Clipboard · کاپی کریں</button>
+</div>
+
+<!-- ACCOUNTANT SUBMIT PANEL -->
+<div id="submit-panel" style="display:none;margin-top:16px;background:#F0EBF8;border:1.5px solid #C8A0FF;border-radius:10px;padding:16px 18px;">
+  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6622AA;margin-bottom:8px;">
+    🔐 Save to Google Sheets · گوگل شیٹس میں محفوظ کریں
+  </div>
+  <p style="font-size:11px;color:#555;margin-bottom:10px;">
+    Accountant: review the WhatsApp report above, then enter password to save permanently.<br>
+    <span style="font-family:'Noto Nastaliq Urdu',serif;direction:rtl;display:block;font-size:12px;color:#3A1A6B;margin-top:4px;">اکاؤنٹنٹ: اوپر رپورٹ چیک کریں، پھر پاس ورڈ درج کر کے محفوظ کریں۔</span>
+  </p>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+    <input type="password" id="submit-password" placeholder="Accountant Password · پاس ورڈ"
+      style="background:#fff;border:1.5px solid #C8A0FF;border-radius:6px;padding:8px 12px;font-size:13px;font-family:var(--mono);"
+      onkeydown="if(event.key==='Enter') submitToSheets()"/>
+    <button onclick="submitToSheets()"
+      style="background:#6622AA;color:#fff;border:none;border-radius:6px;padding:9px 20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
+      ✅ Save · محفوظ
+    </button>
+  </div>
+  <div id="submit-status" style="margin-top:10px;font-size:12px;display:none;font-weight:600;padding:6px 0;"></div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   CONSTANTS & CUSTOMERS
+   ══════════════════════════════════════════════════════════════ */
+const CUSTOMERS = [
+  "Malik Sohail","Hassan Kamboh","Muhammad Ali Kambo","Mehreen Oil",
+  "Shine Star","Sandal Poultry","Kashif Traders","Haji Maqbool",
+  "Sooraj Group","Mian Mubashir","SB Cosmetics","Social Security",
+  "Liberty Grand Marquee","Sadaqat Corporation","Muhammad Hussain",
+  "Usman Solar","Manan Town","Mian Sajjad","Sadaqat Shoaib",
+  "Swaad Restaurant","Gulab Khan"
+];
+
+const CAPS = { d1:20000, p1:20000, p2:20000, e1:25000 };
+const LUBE_PRODUCTS = ['0.7L Mobil Oil','1L Mobil Oil','3L Mobil Oil 20/50','3L Mobil Oil 10/40','3L Mobil Oil 5/30','4L Mobil Oil 10/40','4L Mobil Oil 20/50','10L Mobil Oil 20/50','4L Mobil Oil 5/30','Gear Oil 1L','Loose Oil · کھلا تیل','Other Product · دیگر آئٹم'];
+const CASH_MOVE_DESTS = ['Alfalah Bank','Standard Chartered','Waleed Bank / Owner','Other'];
+const CASH_MOVE_CATS = [
+  'Alfalah Deposit / Card Settlement',
+  'Fuel Supply Payment to Parco (SCB)',
+  'Owner Account Transfer',
+  'Owner Bridge Transfer Out',
+  'Inter-Business Advance Out',
+  'Other Business Transfer',
+  'Customer / Ledger Transfer',
+  'Other Cash Transfer'
+];
+const OTHER_IN_TYPES = [
+  'Owner Bridge Transfer In',
+  'Inter-Business Recovery In',
+  'Rental / Side Income',
+  'Other Income Receipt',
+  'Other Non-Customer Receipt'
+];
+const STORAGE_KEY = 'humsafar_daily_records_v20_1';
+const LEGACY_STORAGE_KEYS = ['humsafar_daily_records_v20','humsafar_daily_records_v19'];
+let LAST_VALIDATION = {errors:[], warnings:[]};
+
+/* ══════════════════════════════════════════════════════════════
+   INIT — seed recovery/expense rows
+   ══════════════════════════════════════════════════════════════ */
+
+function buildSelectOptions(sel){
+  CUSTOMERS.forEach(c=>{
+    const o=document.createElement('option');
+    o.value=c; o.textContent=c; sel.appendChild(o);
+  });
+}
+
+
+
+function buildSimpleOptions(sel, items){
+  items.forEach(item=>{
+    const o=document.createElement('option');
+    o.value=item; o.textContent=item; sel.appendChild(o);
+  });
+}
+
+function addLubRow(){
+  const tbody=document.getElementById('lub-body');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td><select class="lub-prod" onchange="calc()"><option value="">— Select Product —</option></select></td>
+    <td><input type="number" class="lub-qty" placeholder="0" oninput="calc()"/></td>
+    <td><input type="number" class="lub-rate" placeholder="0" oninput="calc()"/></td>
+    <td><input type="text" class="lub-val c" readonly/></td>`;
+  tbody.appendChild(tr);
+  buildSimpleOptions(tr.querySelector('.lub-prod'), LUBE_PRODUCTS);
+}
+
+function calcLubRows(notes=[]){
+  let total=0;
+  document.querySelectorAll('#lub-body tr').forEach(tr=>{
+    const product=tr.querySelector('.lub-prod')?.value||'';
+    const qty=parseFloat(tr.querySelector('.lub-qty')?.value)||0;
+    const rate=parseFloat(tr.querySelector('.lub-rate')?.value)||0;
+    const val=qty*rate;
+    const out=tr.querySelector('.lub-val');
+    if(out) out.value=val>0?('Rs '+fmt(val)):'';
+    const invalid=!product && (qty>0 || rate>0 || val>0);
+    tr.classList.toggle('row-error', invalid);
+    tr.querySelector('.lub-prod')?.classList.toggle('invalid', invalid);
+    if(invalid) pushError(notes,'Lubricant row has qty/rate/value but no valid product selected');
+    total+=val;
+  });
+  S('total_lub','Rs '+fmt(total));
+  return total;
+}
+
+function addCashMoveRow(){
+  const tbody=document.getElementById('cashmove-body');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td><select class="cm-cat" onchange="calc()"><option value="">— Select Type —</option></select></td>
+    <td><select class="cm-dest" onchange="calc()"><option value="">— Select Destination —</option></select></td>
+    <td><input type="number" class="cm-amt" placeholder="0" oninput="calc()"/></td>
+    <td><input type="text" class="cm-note" placeholder="Note"/></td>`;
+  tbody.appendChild(tr);
+  buildSimpleOptions(tr.querySelector('.cm-cat'), CASH_MOVE_CATS);
+  buildSimpleOptions(tr.querySelector('.cm-dest'), CASH_MOVE_DESTS);
+}
+
+function addOtherInRow(){
+  const tbody=document.getElementById('otherin-body');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td><select class="oi-type" onchange="calc()"><option value="">— Select Type —</option></select></td>
+    <td><input type="text" class="oi-source" placeholder="Source / name · سورس" oninput="calc()"/></td>
+    <td><input type="number" class="oi-cash" placeholder="0" oninput="calc()"/></td>
+    <td><input type="number" class="oi-bank" placeholder="0" oninput="calc()"/></td>
+    <td><input type="text" class="oi-total c" readonly/></td>
+    <td><input type="text" class="oi-note" placeholder="Note · نوٹ"/></td>`;
+  tbody.appendChild(tr);
+  buildSimpleOptions(tr.querySelector('.oi-type'), OTHER_IN_TYPES);
+}
+
+function calcOtherInRows(notes=[]){
+  const byType={ownerBridgeIn:0,interBizRecovery:0,rental:0,otherReceipt:0};
+  let cash=0, bank=0, total=0;
+  document.querySelectorAll('#otherin-body tr').forEach(tr=>{
+    const type=tr.querySelector('.oi-type')?.value||'';
+    const source=(tr.querySelector('.oi-source')?.value||'').trim();
+    const cashAmt=parseFloat(tr.querySelector('.oi-cash')?.value)||0;
+    const bankAmt=parseFloat(tr.querySelector('.oi-bank')?.value)||0;
+    const rowTotal=cashAmt+bankAmt;
+    const out=tr.querySelector('.oi-total');
+    if(out) out.value=rowTotal>0?'Rs '+fmt(rowTotal):'';
+    let hard=false, warn=false;
+    if(rowTotal>0 && !type){ pushError(notes,'Non-customer receipt has amount but no type selected'); hard=true; }
+    if(type && rowTotal<=0){ pushError(notes,`${type}: receipt type selected but amount is missing`); hard=true; }
+    if(rowTotal>0 && !source){ pushWarning(notes,`${type||'Non-customer receipt'} has amount but source/name is blank`); warn=true; }
+    if(rowTotal>=500000){ pushWarning(notes,`${type||source||'Non-customer receipt'} is very large: Rs ${fmt(rowTotal)}`); warn=true; }
+    tr.classList.toggle('row-error', hard);
+    tr.classList.toggle('row-warn', !hard && warn);
+    tr.querySelector('.oi-type')?.classList.toggle('invalid', hard && !type);
+    if(type==='Owner Bridge Transfer In') byType.ownerBridgeIn+=rowTotal;
+    else if(type==='Inter-Business Recovery In') byType.interBizRecovery+=rowTotal;
+    else if(type==='Rental / Side Income') byType.rental+=rowTotal;
+    else if(type==='Other Income Receipt' || type==='Other Non-Customer Receipt') byType.otherReceipt+=rowTotal;
+    cash+=cashAmt; bank+=bankAmt; total+=rowTotal;
+  });
+  S('other_in_total','Rs '+fmt(total));
+  S('other_cash_only_total','Rs '+fmt(cash));
+  S('other_cash_in_total','Rs '+fmt(cash));
+  S('other_owner_bridge_in_total','Rs '+fmt(byType.ownerBridgeIn));
+  S('other_interbiz_recovery_total','Rs '+fmt(byType.interBizRecovery));
+  S('other_rental_total','Rs '+fmt(byType.rental));
+  S('other_receipt_total','Rs '+fmt(byType.otherReceipt));
+  return {cash, bank, total, byType};
+}
+
+function calcCashMoveRows(notes=[]){
+  let out=0;
+  const cats={bank:0,parco:0,owner:0,ownerBridgeOut:0,interBizAdvanceOut:0,otherBiz:0,customer:0,other:0};
+  document.querySelectorAll('#cashmove-body tr').forEach(tr=>{
+    const amt=parseFloat(tr.querySelector('.cm-amt')?.value)||0;
+    const cat=tr.querySelector('.cm-cat')?.value||'';
+    const dest=tr.querySelector('.cm-dest')?.value||'';
+    const note=tr.querySelector('.cm-note')?.value||'';
+    let hard=false, warn=false;
+    if(amt>0 && !cat){ pushError(notes,'Cash transfer amount entered but transfer type is not selected'); hard=true; }
+    if(cat && amt<=0){ pushError(notes,`${cat}: transfer type selected but amount is missing`); hard=true; }
+    if(dest==='Standard Chartered' && !cat){ pushWarning(notes,'Standard Chartered transfer has no type selected'); warn=true; }
+    if(dest==='Standard Chartered' && cat && cat!=='Fuel Supply Payment to Parco (SCB)'){
+      pushWarning(notes,`Standard Chartered transfer marked as "${cat}" - review if this should be Fuel Supply Payment to Parco (SCB)`);
+      warn=true;
+    }
+    if(dest==='Alfalah Bank' && !cat){ pushWarning(notes,'Alfalah transfer has no type selected'); warn=true; }
+    if(amt>=1000000){ pushWarning(notes,`${cat||dest||'Cash transfer'} is unusually large: Rs ${fmt(amt)}`); warn=true; }
+    const hasRow=amt>0 || cat || dest || note.trim();
+    tr.classList.toggle('row-error', hard);
+    tr.classList.toggle('row-warn', !hard && warn);
+    tr.querySelector('.cm-cat')?.classList.toggle('invalid', hard && !cat);
+    tr.querySelector('.cm-amt')?.classList.toggle('invalid', hard && cat && amt<=0);
+    tr.querySelector('.cm-dest')?.classList.toggle('review', hasRow && warn && !hard);
+    if(cat==='Alfalah Deposit / Card Settlement') cats.bank+=amt;
+    else if(cat==='Fuel Supply Payment to Parco (SCB)') cats.parco+=amt;
+    else if(cat==='Owner Account Transfer') cats.owner+=amt;
+    else if(cat==='Owner Bridge Transfer Out') cats.ownerBridgeOut+=amt;
+    else if(cat==='Inter-Business Advance Out') cats.interBizAdvanceOut+=amt;
+    else if(cat==='Other Business Transfer') cats.otherBiz+=amt;
+    else if(cat==='Customer / Ledger Transfer') cats.customer+=amt;
+    else if(cat==='Other Cash Transfer') cats.other+=amt;
+    out += amt;
+  });
+  if(cats.ownerBridgeOut>0 && cats.parco>0){
+    pushWarning(notes,'Owner bridge out and Parco/SCB payment are both entered. If this is the same cash routed via owner account, keep one drawer outflow and explain the route in notes to avoid double counting.');
+  }
+  S('bridge_cash_out','Rs '+fmt(out));
+  S('bridge_bank_total','Rs '+fmt(cats.bank));
+  S('bridge_parco_total','Rs '+fmt(cats.parco));
+  S('bridge_owner_total','Rs '+fmt(cats.owner));
+  S('bridge_owner_bridge_total','Rs '+fmt(cats.ownerBridgeOut));
+  S('bridge_interbiz_adv_total','Rs '+fmt(cats.interBizAdvanceOut));
+  S('bridge_otherbiz_total','Rs '+fmt(cats.otherBiz));
+  S('bridge_customer_total','Rs '+fmt(cats.customer));
+  S('bridge_other_total','Rs '+fmt(cats.other));
+  return {out,cats};
+}
+
+function addRecRow(){
+  const tbody=document.getElementById('rec-body');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td>
+      <select class="rc-cust" onchange="toggleRecOther(this); calc()"><option value="">— Select —</option></select>
+      <input type="text" class="rc-cust-other" placeholder="New customer name · نیا گاہک" style="display:none;margin-top:4px;" oninput="calc()"/>
+    </td>
+    <td><input type="number" class="rc-c" placeholder="0" oninput="calc()"/></td>
+    <td><input type="number" class="rc-q" placeholder="0" oninput="calc()"/></td>
+    <td><input type="number" class="rc-b" placeholder="0" oninput="calc()"/></td>
+    <td><input type="text" class="rc-t c" readonly/></td>`;
+  tbody.appendChild(tr);
+  const sel=tr.querySelector('.rc-cust');
+  buildSelectOptions(sel);
+  const other=document.createElement('option');
+  other.value='__other__'; other.textContent='Other / نیا گاہک';
+  sel.appendChild(other);
+  calcRec();
+}
+
+function toggleRecOther(sel){
+  const row=sel.closest('tr');
+  const inp=row?.querySelector('.rc-cust-other');
+  if(!inp) return;
+  inp.style.display = sel.value==='__other__' ? 'block' : 'none';
+  if(sel.value!=='__other__') inp.value='';
+}
+
+function getRecCustomerName(tr){
+  const sel=tr.querySelector('.rc-cust');
+  const other=tr.querySelector('.rc-cust-other');
+  if(!sel) return '';
+  return sel.value==='__other__' ? (other?.value||'').trim() : (sel.value||'').trim();
+}
+
+function addExpRow(){
+  const c=document.getElementById('exp-rows');
+  const d=document.createElement('div');
+  d.className='g g4 exp-row';
+  d.innerHTML=`<input type="text" class="en" list="expense_presets" placeholder="Description · تفصیل"/>
+    <input type="number" class="ea" placeholder="Amount (Rs) · رقم" oninput="calc()"/>
+    <select class="ec" onchange="calc()"><option value="">— Select Category —</option><option value="pump">Pump Expense · پمپ خرچ</option><option value="drawer">Other Business Expense · دوسرا کاروبار خرچ</option></select><div></div>`;
+  c.appendChild(d);
+}
+
+function ensureDailyRows(){
+  while(document.querySelectorAll('#lub-body tr').length<6) addLubRow();
+  while(document.querySelectorAll('.exp-row').length<10) addExpRow();
+  while(document.querySelectorAll('#cashmove-body tr').length<4) addCashMoveRow();
+  // otherin-body: 2 rows are hardcoded in HTML — only add more if JS works (desktop)
+  // On WhatsApp browser the 2 hardcoded rows are always visible
+  while(document.querySelectorAll('#otherin-body tr').length<4) addOtherInRow();
+  while(document.querySelectorAll('#rec-body tr').length<4) addRecRow();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HELPERS
+   ══════════════════════════════════════════════════════════════ */
+const N = id => parseFloat(String(document.getElementById(id)?.value||'').replace(/,/g,''))||0;
+const S = (id,v)=>{ const e=document.getElementById(id); if(e) e.value=v; };
+const fmt = v => Math.round(v).toLocaleString('en-PK');
+const fmtV = v => (v===0?'0 L':(v>0?'+':'')+fmt(v)+' L');
+const displayNum = id => parseFloat(String(document.getElementById(id)?.value||'').replace(/[^0-9.+-]/g,''))||0;
+
+function setVar(id, val){
+  const e=document.getElementById(id);
+  if(!e) return;
+  e.value=fmtV(val);
+  const abs=Math.abs(val);
+  e.className = abs>150?'f': abs>50?'w':'c';
+}
+function setMoneyVar(id, val){
+  const e=document.getElementById(id);
+  if(!e) return;
+  e.value=(val===0?'Rs 0':`Rs ${val>0?'+':''}${fmt(val)}`);
+  const abs=Math.abs(val);
+  e.className = abs>1000?'f': abs>0?'w':'c';
+}
+
+function parseReportDate(str){
+  const m=String(str||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const d=new Date(Number(m[3]), Number(m[2])-1, Number(m[1]));
+  if(d.getFullYear()!==Number(m[3]) || d.getMonth()!==Number(m[2])-1 || d.getDate()!==Number(m[1])) return null;
+  return d;
+}
+
+function formatReportDate(d){
+  return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+}
+
+function previousReportDate(str){
+  const d=parseReportDate(str);
+  if(!d) return '';
+  d.setDate(d.getDate()-1);
+  return formatReportDate(d);
+}
+
+function monthKey(str){
+  const d=parseReportDate(str);
+  return d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` : '';
+}
+
+function setAutofillStatus(msg){
+  const e=document.getElementById('autofill_status');
+  if(e) e.value=msg;
+}
+
+function getSavedRecords(){
+  try{
+    const records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')||{};
+    LEGACY_STORAGE_KEYS.forEach(key=>{
+      const legacy=JSON.parse(localStorage.getItem(key)||'{}')||{};
+      Object.keys(legacy).forEach(date=>{
+        if(!records[date]) records[date]=legacy[date];
+      });
+    });
+    return records;
+  }catch(e){
+    setAutofillStatus('Browser storage unavailable');
+    return {};
+  }
+}
+
+function putSavedRecords(records){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    return true;
+  }catch(e){
+    setAutofillStatus('Could not save in this browser');
+    return false;
+  }
+}
+
+function fillOpening(id, value, force=false){
+  const el=document.getElementById(id);
+  if(!el || value===undefined || value===null || Number.isNaN(Number(value))) return;
+  if(force || String(el.value||'').trim()==='') el.value=String(Math.round(Number(value)));
+}
+
+function currentDailySnapshot(){
+  const date=(document.getElementById('reportDate')?.value||'').trim();
+  const d=parseReportDate(date);
+  if(!d) return null;
+  return {
+    version:'20.1',
+    date,
+    savedAt:new Date().toISOString(),
+    cashOpening:Math.round(N('opening_float')),
+    cashFinal:Math.round(displayNum('total_cash')),
+    cashExpected:Math.round(displayNum('expected_cash')),
+    cashActual:String(document.getElementById('actual_cash')?.value||'').trim()==='' ? null : Math.round(N('actual_cash')),
+    cashDifference:Math.round(displayNum('cash_diff')),
+    tanks:{d1:N('tk_d1_dip'),p1:N('tk_p1_dip'),p2:N('tk_p2_dip'),e1:N('tk_e1_dip')},
+    closingStock:{d1:N('tk_d1_dip'),p1:N('tk_p1_dip'),p2:N('tk_p2_dip'),e1:N('tk_e1_dip'),petrol:N('tk_p1_dip')+N('tk_p2_dip')},
+    meters:{
+      n1:N('n1_close'),n2:N('n2_close'),n3:N('n3_close'),n4:N('n4_close'),
+      n5:N('n5_close'),n6:N('n6_close'),n7:N('n7_close'),n8:N('n8_close'),
+      n1b:N('n1b_close'),n2b:N('n2b_close'),n3b:N('n3b_close_meter'),n4b:N('n4b_close')
+    },
+    tankVars:{d1:displayNum('var_d1'),p1:displayNum('var_p1'),p2:displayNum('var_p2'),e1:displayNum('var_e1')},
+    summary:{
+      pumpGross:displayNum('gross_total'),
+      pumpNet:displayNum('pump_net'),
+      nonCash:displayNum('total_noncash'),
+      recoveryTotal:displayNum('total_rec_all'),
+      trueCreditRecoveryTotal:displayNum('total_rec_all'),
+      trueCreditRecoveryCash:displayNum('rec_cash_total'),
+      otherCashInflows:displayNum('other_in_total'),
+      otherCashInflowsCashOnly:displayNum('other_cash_only_total'),
+      otherNonCustomerReceipt:displayNum('other_receipt_total'),
+      cashTransfersOut:displayNum('bridge_cash_out'),
+      finalCash:displayNum('total_cash'),
+      petrolVariation:displayNum('var_pet_combined'),
+      parcoPayments:displayNum('bridge_parco_total'),
+      alfalahCardDeposits:displayNum('bridge_bank_total'),
+      ownerBridgeOut:displayNum('bridge_owner_bridge_total'),
+      ownerBridgeIn:displayNum('other_owner_bridge_in_total'),
+      interBusinessAdvanceOut:displayNum('bridge_interbiz_adv_total'),
+      interBusinessRecoveryIn:displayNum('other_interbiz_recovery_total'),
+      rentalSideIncome:displayNum('other_rental_total')
+    }
+  };
+}
+
+function saveDailyClose(silent=false, options={}){
+  calc();
+  if(blockIfHardErrors(options.action||'Save closing')) return false;
+  const snap=currentDailySnapshot();
+  if(!snap){
+    setAutofillStatus('Enter date as DD/MM/YYYY before saving');
+    return false;
+  }
+  const nextDate=(()=>{ const d=parseReportDate(snap.date); d.setDate(d.getDate()+1); return formatReportDate(d); })();
+  if(!options.skipConfirm){
+    const actionText=options.action ? ` before generating ${options.action}` : '';
+    const msg=`Save closing for ${snap.date}${actionText}?\n\nThis will be used as opening cash, opening tank dips and opening meter readings for ${nextDate}.\n\nSaved at: ${new Date().toLocaleString('en-PK')}`;
+    if(!confirm(msg)) return false;
+  }
+  const records=getSavedRecords();
+  records[snap.date]=snap;
+  if(!putSavedRecords(records)) return false;
+  setAutofillStatus(`Saved closing for ${snap.date}`);
+  S('last_saved_date',snap.date);
+  S('last_saved_at',new Date(snap.savedAt).toLocaleString('en-PK'));
+  S('autofill_mode',`Saved locally for ${nextDate}`);
+  if(!silent) alert(`Saved closing for ${snap.date}. ${nextDate} opening fields can now auto-fill.`);
+  calc();
+  return true;
+}
+
+function autofillFromPreviousDay(force=false){
+  const date=(document.getElementById('reportDate')?.value||'').trim();
+  const prev=previousReportDate(date);
+  if(!prev){
+    setAutofillStatus('Enter date as DD/MM/YYYY');
+    return false;
+  }
+  const rec=getSavedRecords()[prev];
+  if(!rec){
+    setAutofillStatus(`No saved closing found for ${prev}`);
+    S('autofill_mode','Manual / no saved source');
+    return false;
+  }
+  if(force && !confirm(`Use saved closing from ${prev} as opening?`)) return false;
+  fillOpening('opening_float',rec.cashFinal,force);
+  fillOpening('tk_d1_open',rec.tanks?.d1,force);
+  fillOpening('tk_p1_open',rec.tanks?.p1,force);
+  fillOpening('tk_p2_open',rec.tanks?.p2,force);
+  fillOpening('tk_e1_open',rec.tanks?.e1,force);
+  [
+    ['n1_open','n1'],['n2_open','n2'],['n3_open','n3'],['n4_open','n4'],
+    ['n5_open','n5'],['n6_open','n6'],['n7_open','n7'],['n8_open','n8'],
+    ['n1b_open','n1b'],['n2b_open','n2b'],['n3b_open_meter','n3b'],['n4b_open','n4b']
+  ].forEach(([field,key])=>fillOpening(field,rec.meters?.[key],force));
+  setAutofillStatus(`Opening loaded from ${prev}`);
+  S('last_saved_date',prev);
+  S('last_saved_at',rec.savedAt ? new Date(rec.savedAt).toLocaleString('en-PK') : 'Saved time unavailable');
+  S('autofill_mode',force?'Manual restore from saved closing':'Auto-filled from yesterday when blank');
+  calc();
+  return true;
+}
+
+function calcMonthlyTankTotals(dateStr,currentVars){
+  const key=monthKey(dateStr);
+  const totals={d1:0,p1:0,p2:0,e1:0};
+  if(!key) return totals;
+  Object.values(getSavedRecords()).forEach(rec=>{
+    if(rec?.date===dateStr || monthKey(rec?.date)!==key) return;
+    totals.d1+=Number(rec?.tankVars?.d1)||0;
+    totals.p1+=Number(rec?.tankVars?.p1)||0;
+    totals.p2+=Number(rec?.tankVars?.p2)||0;
+    totals.e1+=Number(rec?.tankVars?.e1)||0;
+  });
+  totals.d1+=currentVars.d1||0;
+  totals.p1+=currentVars.p1||0;
+  totals.p2+=currentVars.p2||0;
+  totals.e1+=currentVars.e1||0;
+  return totals;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RECOVERY CALC
+   ══════════════════════════════════════════════════════════════ */
+function calcRec(){
+  let totC=0,totQ=0,totB=0;
+  document.querySelectorAll('#rec-body tr').forEach(tr=>{
+    const c=parseFloat(tr.querySelector('.rc-c')?.value)||0;
+    const q=parseFloat(tr.querySelector('.rc-q')?.value)||0;
+    const b=parseFloat(tr.querySelector('.rc-b')?.value)||0;
+    const t=c+q+b;
+    const el=tr.querySelector('.rc-t');
+    if(el) el.value=t>0?'Rs '+fmt(t):'';
+    totC+=c; totQ+=q; totB+=b;
+  });
+  const totAll=totC+totQ+totB;
+  document.getElementById('ft-cash').textContent='Rs '+fmt(totC);
+  document.getElementById('ft-cheq').textContent='Rs '+fmt(totQ);
+  document.getElementById('ft-bank').textContent='Rs '+fmt(totB);
+  document.getElementById('ft-total').textContent='Rs '+fmt(totAll);
+  // push to Section 8
+  S('rec_cash_total','Rs '+fmt(totC));
+  S('rec_cheq_total','Rs '+fmt(totQ));
+  S('rec_bank_total','Rs '+fmt(totB));
+  S('total_rec_all','Rs '+fmt(totAll));
+  return {totC,totQ,totB,totAll};
+}
+
+/* ══════════════════════════════════════════════════════════════
+   VALIDATION NOTES
+   ══════════════════════════════════════════════════════════════ */
+function newValidation(){ return {errors:[], warnings:[]}; }
+function pushError(notes, msg){
+  if(Array.isArray(notes)) notes.push(msg);
+  else if(notes?.errors && !notes.errors.includes(msg)) notes.errors.push(msg);
+}
+function pushWarning(notes, msg){
+  if(Array.isArray(notes)) notes.push(msg);
+  else if(notes?.warnings && !notes.warnings.includes(msg)) notes.warnings.push(msg);
+}
+function pushNote(notes, msg){ pushWarning(notes, msg); }
+function renderNotes(notes){
+  const errors=Array.isArray(notes)?[]:(notes?.errors||[]);
+  const warnings=Array.isArray(notes)?notes:(notes?.warnings||[]);
+  const panel=document.getElementById('val-notes');
+  const hardList=document.getElementById('hard-list');
+  const warnList=document.getElementById('warn-list');
+  const hardSection=document.getElementById('hard-section');
+  const warnSection=document.getElementById('warn-section');
+  hardList.innerHTML='';
+  warnList.innerHTML='';
+  errors.forEach(n=>{ const li=document.createElement('li'); li.textContent=n; hardList.appendChild(li); });
+  warnings.forEach(n=>{ const li=document.createElement('li'); li.textContent=n; warnList.appendChild(li); });
+  hardSection.style.display=errors.length?'block':'none';
+  warnSection.style.display=warnings.length?'block':'none';
+  if(errors.length===0 && warnings.length===0) panel.classList.remove('show');
+  else panel.classList.add('show');
+  const status=document.getElementById('validation_status');
+  if(status){
+    status.value=errors.length ? `${errors.length} hard error(s)` : warnings.length ? `${warnings.length} warning(s)` : 'Ready';
+    status.className=errors.length?'f':warnings.length?'w':'c';
+  }
+  LAST_VALIDATION={errors:[...errors], warnings:[...warnings]};
+}
+
+function appendCloseAttemptErrors(){
+  const errors=[];
+  const date=(document.getElementById('reportDate')?.value||'').trim();
+  if(!parseReportDate(date)) errors.push('Report date is missing or invalid');
+  const actual=document.getElementById('actual_cash');
+  if(!actual || actual.value.trim()==='') errors.push('Actual cash counted must be entered before daily close');
+  const required=[
+    ['opening_float','Start cash'],
+    ['tk_d1_open','D1 opening dip'],['tk_p1_open','P1 opening dip'],['tk_p2_open','P2 opening dip'],['tk_e1_open','E1 opening dip'],
+    ['tk_d1_dip','D1 closing dip'],['tk_p1_dip','P1 closing dip'],['tk_p2_dip','P2 closing dip'],['tk_e1_dip','E1 closing dip'],
+    ['n1_open','Nozzle 1 opening meter'],['n2_open','Nozzle 2 opening meter'],['n3_open','Nozzle 3 opening meter'],['n4_open','Nozzle 4 opening meter'],
+    ['n5_open','Nozzle 5 opening meter'],['n6_open','Nozzle 6 opening meter'],['n7_open','Nozzle 7 opening meter'],['n8_open','Nozzle 8 opening meter'],
+    ['n1b_open','Nozzle 1B opening meter'],['n2b_open','Nozzle 2B opening meter'],['n3b_open_meter','Nozzle 3B opening meter'],['n4b_open','Nozzle 4B opening meter'],
+    ['n1_close','Nozzle 1 closing meter'],['n2_close','Nozzle 2 closing meter'],['n3_close','Nozzle 3 closing meter'],['n4_close','Nozzle 4 closing meter'],
+    ['n5_close','Nozzle 5 closing meter'],['n6_close','Nozzle 6 closing meter'],['n7_close','Nozzle 7 closing meter'],['n8_close','Nozzle 8 closing meter'],
+    ['n1b_close','Nozzle 1B closing meter'],['n2b_close','Nozzle 2B closing meter'],['n3b_close_meter','Nozzle 3B closing meter'],['n4b_close','Nozzle 4B closing meter']
+  ];
+  required.forEach(([id,label])=>{
+    const el=document.getElementById(id);
+    if(!el || String(el.value||'').trim()===''){
+      errors.push(`${label} is missing for save/opening continuity`);
+      el?.classList.add('invalid');
+    }
+  });
+  return errors;
+}
+
+function blockIfHardErrors(action){
+  calc();
+  appendCloseAttemptErrors().forEach(msg=>pushError(LAST_VALIDATION,msg));
+  renderNotes(LAST_VALIDATION);
+  if(LAST_VALIDATION.errors.length){
+    alert(`${action} blocked. Fix hard errors first.`);
+    document.getElementById('val-notes')?.scrollIntoView({behavior:'smooth'});
+    return true;
+  }
+  return false;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MAIN CALC
+   ══════════════════════════════════════════════════════════════ */
+function calc(){
+  const notes=newValidation();
+  document.querySelectorAll('.invalid,.review').forEach(el=>el.classList.remove('invalid','review'));
+  document.querySelectorAll('.row-error,.row-warn').forEach(el=>el.classList.remove('row-error','row-warn'));
+  const reportDate=(document.getElementById('reportDate')?.value||'').trim();
+  if(!parseReportDate(reportDate)) pushError(notes,'Report date is missing or invalid');
+
+  /* ── 1. PETROL NOZZLES ──────────────────────────────────── */
+  let p1MeterSales=0, p2MeterSales=0;
+  let nozMeterAlert=false;
+  for(let i=1;i<=8;i++){
+    const open=parseFloat(document.getElementById(`n${i}_open`)?.value)||0;
+    const close=parseFloat(document.getElementById(`n${i}_close`)?.value)||0;
+    const tank=(i<=4)?'P1':'P2';
+    if(close<open && (open>0||close>0)){
+      S(`n${i}_sale`,'⚠ Error');
+      const el=document.getElementById(`n${i}_sale`);
+      if(el) el.className='f';
+      pushError(notes,`Nozzle ${i}: closing meter (${close}) is less than opening (${open})`);
+      nozMeterAlert=true;
+    } else {
+      const sale=Math.max(0,close-open);
+      S(`n${i}_sale`,sale>0?fmt(sale)+' L':'');
+      const el=document.getElementById(`n${i}_sale`);
+      if(el) el.className='c';
+      if(tank==='P1') p1MeterSales+=sale;
+      else p2MeterSales+=sale;
+    }
+  }
+  const petTotalMeter=p1MeterSales+p2MeterSales;
+
+  /* ── Excellium nozzles 1B, 2B ───────────────────────────── */
+  const open1b=N('n1b_open'), close1b=N('n1b_close');
+  const open2b=N('n2b_open'), close2b=N('n2b_close');
+  let sale1b=0,sale2b=0;
+  if(close1b<open1b&&(open1b>0||close1b>0)){
+    S('n1b_sale','⚠ Error'); document.getElementById('n1b_sale').className='f';
+    pushError(notes,'Nozzle 1B: closing meter is less than opening');
+    nozMeterAlert=true;
+  } else { sale1b=Math.max(0,close1b-open1b); S('n1b_sale',sale1b>0?fmt(sale1b)+' L':''); document.getElementById('n1b_sale').className='c'; }
+  if(close2b<open2b&&(open2b>0||close2b>0)){
+    S('n2b_sale','⚠ Error'); document.getElementById('n2b_sale').className='f';
+    pushError(notes,'Nozzle 2B: closing meter is less than opening');
+    nozMeterAlert=true;
+  } else { sale2b=Math.max(0,close2b-open2b); S('n2b_sale',sale2b>0?fmt(sale2b)+' L':''); document.getElementById('n2b_sale').className='c'; }
+  const e1MeterSales=sale1b+sale2b;
+
+  /* ── Diesel nozzles 3B, 4B ──────────────────────────────── */
+  const open3b=N('n3b_open_meter'), close3b=N('n3b_close_meter');
+  const open4b=N('n4b_open'), close4b=N('n4b_close');
+  let sale3b=0,sale4b=0;
+  if(close3b<open3b&&(open3b>0||close3b>0)){
+    S('n3b_sale_meter','⚠ Error'); document.getElementById('n3b_sale_meter').className='f';
+    pushError(notes,'Nozzle 3B: closing meter is less than opening');
+    nozMeterAlert=true;
+  } else { sale3b=Math.max(0,close3b-open3b); S('n3b_sale_meter',sale3b>0?fmt(sale3b)+' L':''); document.getElementById('n3b_sale_meter').className='c'; }
+  if(close4b<open4b&&(open4b>0||close4b>0)){
+    S('n4b_sale','⚠ Error'); document.getElementById('n4b_sale').className='f';
+    pushError(notes,'Nozzle 4B: closing meter is less than opening');
+    nozMeterAlert=true;
+  } else { sale4b=Math.max(0,close4b-open4b); S('n4b_sale',sale4b>0?fmt(sale4b)+' L':''); document.getElementById('n4b_sale').className='c'; }
+  const d1MeterSales=sale3b+sale4b;
+
+  document.getElementById('meterAlert').classList.toggle('show', nozMeterAlert);
+
+  // Totals display
+  S('mt_pet_total', petTotalMeter>0?fmt(petTotalMeter)+' L':'—');
+  S('mt_p1_alloc', p1MeterSales>0?'P1: '+fmt(p1MeterSales)+' L':'P1: —');
+  S('mt_p2_alloc', p2MeterSales>0?'P2: '+fmt(p2MeterSales)+' L':'P2: —');
+  S('mt_e1_total', e1MeterSales>0?fmt(e1MeterSales)+' L':'—');
+  S('mt_d1_total', d1MeterSales>0?fmt(d1MeterSales)+' L':'—');
+
+  /* ── 2. FUEL SALES (auto from meters) ───────────────────── */
+  S('d1_L', d1MeterSales>0?fmt(d1MeterSales)+' L':'');
+  S('p1_L', p1MeterSales>0?fmt(p1MeterSales)+' L':'');
+  S('p2_L', p2MeterSales>0?fmt(p2MeterSales)+' L':'');
+  S('e1_L', e1MeterSales>0?fmt(e1MeterSales)+' L':'');
+
+  const d1Val=d1MeterSales*N('d1_rate');
+  const p1Val=p1MeterSales*N('p1_rate');
+  const p2Val=p2MeterSales*N('p2_rate');
+  const e1Val=e1MeterSales*N('e1_rate');
+  S('d1_val','Rs '+fmt(d1Val));
+  S('p1_val','Rs '+fmt(p1Val));
+  S('p2_val','Rs '+fmt(p2Val));
+  S('e1_val','Rs '+fmt(e1Val));
+  const petTotalVal=p1Val+p2Val;
+  S('pet_total_L',fmt(petTotalMeter)+' L');
+  S('pet_total_val','Rs '+fmt(petTotalVal));
+  S('total_fuel_L',fmt(petTotalMeter+d1MeterSales+e1MeterSales)+' L');
+
+  // Sync Section 3 closing stock from Section 10 closing dip
+  S('d1_stock', fmt(N('tk_d1_dip'))+' L');
+  S('p1_stock', fmt(N('tk_p1_dip'))+' L');
+  S('p2_stock', fmt(N('tk_p2_dip'))+' L');
+  S('e1_stock', fmt(N('tk_e1_dip'))+' L');
+
+  /* ── 3. CLOSING STOCK validation ────────────────────────── */
+  const stocks={d1:N('tk_d1_dip'),p1:N('tk_p1_dip'),p2:N('tk_p2_dip'),e1:N('tk_e1_dip')};
+  Object.entries(stocks).forEach(([k,v])=>{
+    const cap=CAPS[k];
+    const hintEl=document.getElementById(`${k}_stock_hint`);
+    if(hintEl){
+      if(v>cap&&v>0){
+        hintEl.style.display='block';
+        pushNote(notes,`${k.toUpperCase()} closing stock (${fmt(v)} L) exceeds tank capacity (${fmt(cap)} L)`);
+      } else { hintEl.style.display='none'; }
+    }
+  });
+  S('total_pet_stock',fmt(stocks.p1+stocks.p2)+' L');
+
+  /* ── 4. DELIVERIES ──────────────────────────────────────── */
+  const d1del=N('d1_del'), p1del=N('p1_del'), p2del=N('p2_del'), e1del=N('e1_del');
+  S('d1_del_val','Rs '+fmt(d1del*N('d1_del_rate')));
+  S('p1_del_val','Rs '+fmt(p1del*N('p1_del_rate')));
+  S('p2_del_val','Rs '+fmt(p2del*N('p2_del_rate')));
+  S('e1_del_val','Rs '+fmt(e1del*N('e1_del_rate')));
+  S('total_del_L',fmt(d1del+p1del+p2del+e1del)+' L');
+  S('total_del_val','Rs '+fmt(d1del*N('d1_del_rate')+p1del*N('p1_del_rate')+p2del*N('p2_del_rate')+e1del*N('e1_del_rate')));
+
+  /* ── 5. LUBRICANTS ──────────────────────────────────────── */
+  const totalLub=calcLubRows(notes);
+
+  /* ── 6. GROSS SALES ─────────────────────────────────────── */
+  S('g_diesel','Rs '+fmt(d1Val));
+  S('g_petrol','Rs '+fmt(petTotalVal));
+  S('g_excel','Rs '+fmt(e1Val));
+  S('g_lub','Rs '+fmt(totalLub));
+  const jazzCashSale=N('jazzcash_sale');
+  const infiniSale=N('infini_sale');
+  const infiniCommission=N('infini_commission');
+  const finesCollected=N('fines_collected');
+  const otherIncomeAmount=N('other_income_amount');
+  const grossTotal=d1Val+petTotalVal+e1Val+totalLub+infiniCommission+finesCollected+otherIncomeAmount;
+  S('gross_total','Rs '+fmt(grossTotal));
+
+  /* ── 7. EXPENSES ────────────────────────────────────────── */
+  let totalExp=0,pumpExp=0,drawerExp=0;
+  document.querySelectorAll('.exp-row').forEach(row=>{
+    const amt=parseFloat(row.querySelector('.ea')?.value)||0;
+    const cat=row.querySelector('.ec')?.value||'';
+    const desc=(row.querySelector('.en')?.value||'').trim();
+    let hard=false, warn=false;
+    totalExp+=amt;
+    if(cat==='drawer') drawerExp+=amt;
+    else if(cat==='pump') pumpExp+=amt;
+    if((amt>0 || desc) && !cat){
+      pushError(notes,`${desc||'Expense row'} has entry but no expense category selected`);
+      hard=true;
+    }
+    if(amt>0 && !desc){ pushWarning(notes,'Expense row has amount but no description'); warn=true; }
+    if(amt>=50000){ pushWarning(notes,`${desc||'Expense row'} is unusually high: Rs ${fmt(amt)}`); warn=true; }
+    if(amt>=20000 && cat==='pump'){ pushWarning(notes,`${desc||'Pump expense'} is a large pump expense; review classification`); warn=true; }
+    if(amt>0 && /parco|bank|deposit|transfer|waleed|swaad/i.test(desc) && cat==='pump'){
+      pushWarning(notes,`${desc}: looks like a cash transfer or other-business movement; check category before final report`);
+      warn=true;
+    }
+    row.classList.toggle('row-error', hard);
+    row.classList.toggle('row-warn', !hard && warn);
+    row.querySelector('.ec')?.classList.toggle('invalid', hard && !cat);
+  });
+  S('pump_exp_total','Rs '+fmt(pumpExp));
+  S('drawer_exp_total','Rs '+fmt(drawerExp));
+  S('total_exp','Rs '+fmt(totalExp));
+  S('pump_net','Rs '+fmt(grossTotal-pumpExp));
+
+  /* ── 8/9. INFLOWS + RECOVERY (must run before cash summary) ─ */
+  const rec=calcRec();
+  const otherIn=calcOtherInRows(notes);
+  const cashMove=calcCashMoveRows(notes);
+  if(N('cash_deposit')>0 && cashMove.cats.bank>0) pushWarning(notes,'Alfalah/card deposit entered in quick entry and cash movements; check for double subtraction');
+  if(N('owner_draw')>0 && cashMove.cats.owner>0) pushWarning(notes,'Owner cash removed entered in quick entry and cash movements; check for double subtraction');
+  document.querySelectorAll('#rec-body tr').forEach(tr=>{
+    const total=parseFloat(String(tr.querySelector('.rc-t')?.value||'').replace(/[^0-9.-]/g,''))||0;
+    const cust=getRecCustomerName(tr)||'Recovery row';
+    if(total>=500000) pushWarning(notes,`${cust} recovery is very large: Rs ${fmt(total)}`);
+    if(total>0 && /waleed|owner|swaad|car wash|rental|rent|bridge|advance/i.test(cust)){
+      pushWarning(notes,`${cust}: this looks like owner bridge, inter-business or rental money. Use Section 8 Other Cash Inflows unless it is a true credit customer recovery.`);
+    }
+  });
+
+  /* ── 8. CASH ────────────────────────────────────────────── */
+  const nonCash=N('hbl')+N('alfalah')+N('credit_today')+N('other_noncash')+N('jazzcash_sale')+N('infini_sale');
+  S('total_noncash','Rs '+fmt(nonCash));
+  const pumpCashBeforeExpense=grossTotal-nonCash;
+  S('pump_cash_before_exp','Rs '+fmt(pumpCashBeforeExpense));
+  const opCash=pumpCashBeforeExpense-totalExp;
+  S('op_cash','Rs '+fmt(opCash));
+  S('rec_cash_total','Rs '+fmt(rec.totC));
+  S('rec_cheq_total','Rs '+fmt(rec.totQ));
+  S('rec_bank_total','Rs '+fmt(rec.totB));
+  S('total_rec_all','Rs '+fmt(rec.totAll));
+  const expectedCash=Math.round(N('opening_float')+N('external_cash')+opCash+rec.totC+otherIn.cash-N('cash_deposit')-N('owner_draw')-cashMove.out);
+  S('expected_cash','Rs '+fmt(expectedCash));
+  const actualEl=document.getElementById('actual_cash');
+  const hasActual=actualEl && actualEl.value.trim()!=='';
+  const actualCash=hasActual?Math.round(N('actual_cash')):0;
+  S('total_cash','Rs '+fmt(hasActual?actualCash:expectedCash));
+  if(!hasActual) pushError(notes,'Actual cash counted is blank');
+  const cashDiff=hasActual ? actualCash-expectedCash : 0;
+  setMoneyVar('cash_diff',cashDiff);
+  if(Math.abs(cashDiff)>1000) pushWarning(notes,`Cash difference is high: Rs ${fmt(cashDiff)}`);
+  if(N('external_cash')>0) pushWarning(notes,`Outside cash in drawer entered: Rs ${fmt(N('external_cash'))}`);
+  const totalCashSent=N('cash_deposit')+N('owner_draw')+cashMove.out;
+  const availableBeforeTransfers=N('opening_float')+N('external_cash')+opCash+rec.totC+otherIn.cash;
+  if(totalCashSent>availableBeforeTransfers) pushWarning(notes,`Cash transfers/removals exceed drawer cash available before transfers by Rs ${fmt(totalCashSent-availableBeforeTransfers)}`);
+
+  /* ── 11. TANK VARIATION ─────────────────────────────────── */
+  const d1Adj=N('d1_adj'), p1Adj=N('p1_adj'), p2Adj=N('p2_adj'), e1Adj=N('e1_adj');
+  const tkD1In=d1del+d1Adj, tkP1In=p1del+p1Adj, tkP2In=p2del+p2Adj, tkE1In=e1del+e1Adj;
+  S('tk_d1_in',fmt(tkD1In)+' L');
+  S('tk_p1_in',fmt(tkP1In)+' L');
+  S('tk_p2_in',fmt(tkP2In)+' L');
+  S('tk_e1_in',fmt(tkE1In)+' L');
+
+  const expD1=N('tk_d1_open')+tkD1In-d1MeterSales;
+  const expP1=N('tk_p1_open')+tkP1In-p1MeterSales;
+  const expP2=N('tk_p2_open')+tkP2In-p2MeterSales;
+  const expE1=N('tk_e1_open')+tkE1In-e1MeterSales;
+  S('tk_d1_exp',fmt(expD1)+' L');
+  S('tk_p1_exp',fmt(expP1)+' L');
+  S('tk_p2_exp',fmt(expP2)+' L');
+  S('tk_e1_exp',fmt(expE1)+' L');
+
+  const varD1=N('tk_d1_dip')-expD1;
+  const varP1=N('tk_p1_dip')-expP1;
+  const varP2=N('tk_p2_dip')-expP2;
+  const varE1=N('tk_e1_dip')-expE1;
+  setVar('var_d1',varD1);
+  setVar('var_p1',varP1);
+  setVar('var_p2',varP2);
+  setVar('var_e1',varE1);
+  const varPetCombined=varP1+varP2;
+  setVar('var_pet_combined',varPetCombined);
+
+  const tankReview=[varD1,varP1,varP2,varE1,varPetCombined].some(v=>Math.abs(v)>150);
+  document.getElementById('tankAlert').classList.toggle('show',tankReview);
+  const tankNote=(label,val)=>{
+    const abs=Math.abs(val);
+    if(abs>150) pushNote(notes,`${label} tank movement is ${fmtV(val)} — single-day review needed`);
+    else if(abs>50) pushNote(notes,`${label} tank movement logged at ${fmtV(val)} — watch monthly trend`);
+  };
+  tankNote('D1',varD1);
+  tankNote('P1',varP1);
+  tankNote('P2',varP2);
+  tankNote('Combined petrol',varPetCombined);
+  tankNote('E1',varE1);
+
+  const dateStr=document.getElementById('reportDate').value||'';
+  const mtd=calcMonthlyTankTotals(dateStr,{d1:varD1,p1:varP1,p2:varP2,e1:varE1});
+  const mtdPet=mtd.p1+mtd.p2;
+  setVar('mtd_d1_var',mtd.d1);
+  setVar('mtd_p1_var',mtd.p1);
+  setVar('mtd_p2_var',mtd.p2);
+  setVar('mtd_pet_var',mtdPet);
+  setVar('mtd_e1_var',mtd.e1);
+
+  S('sum_pump_gross','Rs '+fmt(grossTotal));
+  S('sum_pump_exp','Rs '+fmt(pumpExp));
+  S('sum_pump_net','Rs '+fmt(grossTotal-pumpExp));
+  S('sum_drawer_exp','Rs '+fmt(drawerExp));
+  S('sum_cash_start','Rs '+fmt(N('opening_float')));
+  S('sum_drawer_after_exp','Rs '+fmt(opCash));
+  S('sum_recovery_cash','Rs '+fmt(rec.totC));
+  S('sum_other_cash_in','Rs '+fmt(otherIn.cash));
+  S('sum_other_in_total','Rs '+fmt(otherIn.total));
+  S('sum_bridge_out','Rs '+fmt(cashMove.out));
+  S('sum_expected_cash','Rs '+fmt(expectedCash));
+  S('sum_actual_cash',hasActual?'Rs '+fmt(actualCash):'Not counted');
+  setMoneyVar('sum_cash_diff',cashDiff);
+  S('sum_final_cash','Rs '+fmt(hasActual?actualCash:expectedCash));
+  S('sum_bridge_bank','Rs '+fmt(cashMove.cats.bank));
+  S('sum_bridge_parco','Rs '+fmt(cashMove.cats.parco));
+  S('sum_bridge_owner','Rs '+fmt(cashMove.cats.owner));
+  S('sum_bridge_owner_bridge','Rs '+fmt(cashMove.cats.ownerBridgeOut));
+  S('sum_bridge_interbiz_adv','Rs '+fmt(cashMove.cats.interBizAdvanceOut));
+  S('sum_bridge_otherbiz','Rs '+fmt(cashMove.cats.otherBiz));
+  S('sum_bridge_customer','Rs '+fmt(cashMove.cats.customer));
+  S('sum_bridge_other','Rs '+fmt(cashMove.cats.other));
+  S('sum_other_owner_bridge_in','Rs '+fmt(otherIn.byType.ownerBridgeIn));
+  S('sum_other_interbiz_recovery','Rs '+fmt(otherIn.byType.interBizRecovery));
+  S('sum_other_rental','Rs '+fmt(otherIn.byType.rental));
+  S('sum_other_receipt','Rs '+fmt(otherIn.byType.otherReceipt));
+  setVar('sum_tank_today_d1',varD1);
+  setVar('sum_tank_today_pet',varPetCombined);
+  setVar('sum_tank_mtd_d1',mtd.d1);
+  setVar('sum_tank_mtd_pet',mtdPet);
+
+  S('mini_pump_gross','Rs '+fmt(grossTotal));
+  S('mini_pump_net','Rs '+fmt(grossTotal-pumpExp));
+  S('mini_noncash','Rs '+fmt(nonCash));
+  S('mini_recovery','Rs '+fmt(rec.totAll));
+  S('mini_other_inflows','Rs '+fmt(otherIn.total));
+  S('mini_transfers','Rs '+fmt(cashMove.out));
+  S('mini_owner_bridge','Rs '+fmt(cashMove.cats.ownerBridgeOut));
+  S('mini_interbiz_net','Rs '+fmt(otherIn.byType.interBizRecovery-cashMove.cats.interBizAdvanceOut));
+  S('mini_final_cash','Rs '+fmt(hasActual?actualCash:expectedCash));
+  setVar('mini_petrol_var',varPetCombined);
+  setMoneyVar('mini_cash_diff',cashDiff);
+
+  renderNotes(notes);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   WHATSAPP REPORT
+   ══════════════════════════════════════════════════════════════ */
+function generateWA(){
+  if(!saveDailyClose(true,{action:'WhatsApp report'})) return;
+  const date=document.getElementById('reportDate').value||'—';
+  const V=id=>document.getElementById(id)?.value||'—';
+  const N2=id=>parseFloat(String(document.getElementById(id)?.value||'').replace(/,/g,''))||0;
+
+  // nozzle lines petrol
+  let nozPetLines='';
+  for(let i=1;i<=8;i++){
+    const sale=document.getElementById(`n${i}_sale`)?.value;
+    const tank=(i<=4)?'P1':'P2';
+    if(sale&&!sale.includes('Error')) nozPetLines+=`   Nozzle ${i} (${tank}): ${sale}\n`;
+  }
+  // nozzle lines excellium
+  let nozExLines='';
+  ['n1b','n2b'].forEach((id,i)=>{
+    const sale=document.getElementById(`${id}_sale`)?.value;
+    if(sale) nozExLines+=`   Nozzle ${i===0?'1B':'2B'} (E1): ${sale}\n`;
+  });
+  // nozzle lines diesel
+  let nozDLines='';
+  [['n3b_sale_meter','3B'],['n4b_sale','4B']].forEach(([id,label])=>{
+    const sale=document.getElementById(id)?.value;
+    if(sale && !sale.includes('Error')) nozDLines+=`   Nozzle ${label} (D1): ${sale}
+`;
+  });
+  // expenses
+  let expLines='';
+  document.querySelectorAll('.exp-row').forEach(r=>{
+    const nm=r.querySelector('.en')?.value.trim();
+    const amt=parseFloat(r.querySelector('.ea')?.value)||0;
+    const cat=r.querySelector('.ec')?.value==='drawer'?'Other Business':'Pump';
+    if(nm||amt) expLines+=`   • ${nm||'Misc'} (${cat}): Rs ${fmt(amt)}\n`;
+  });
+  // categorized cash movements
+  let cashMoveLines='';
+  document.querySelectorAll('#cashmove-body tr').forEach(tr=>{
+    const cat=tr.querySelector('.cm-cat')?.value||'';
+    const dest=tr.querySelector('.cm-dest')?.value||'';
+    const amt=parseFloat(tr.querySelector('.cm-amt')?.value)||0;
+    const note=tr.querySelector('.cm-note')?.value.trim()||'';
+    if(dest||amt||note) cashMoveLines+=`   • ${cat||'Movement'} → ${dest||'—'}: Rs ${fmt(amt)}${note?` (${note})`:''}\n`;
+  });
+  // other non-customer inflows
+  let otherInLines='';
+  document.querySelectorAll('#otherin-body tr').forEach(tr=>{
+    const typ=tr.querySelector('.oi-type')?.value||'';
+    const src=tr.querySelector('.oi-source')?.value.trim()||'';
+    const cash=parseFloat(tr.querySelector('.oi-cash')?.value)||0;
+    const bank=parseFloat(tr.querySelector('.oi-bank')?.value)||0;
+    const total=cash+bank;
+    const note=tr.querySelector('.oi-note')?.value.trim()||'';
+    if(typ||src||cash||bank||note) otherInLines+=`   • ${typ||'Receipt'} from ${src||'—'}: Rs ${fmt(total)}${cash?` cash Rs ${fmt(cash)}`:''}${bank?` transfer Rs ${fmt(bank)}`:''}${note?` (${note})`:''}\n`;
+  });
+  // true credit recovery
+  let recLines='';
+  document.querySelectorAll('#rec-body tr').forEach(tr=>{
+    const cust=getRecCustomerName(tr);
+    const tot=tr.querySelector('.rc-t')?.value;
+    if(cust&&tot) recLines+=`   • ${cust}: ${tot}\n`;
+  });
+
+  const txt=
+`⛽ *HUMSAFAR PETROLEUM*
+📅 *Date: ${date}*
+━━━━━━━━━━━━━━━━━━━━━━━
+
+*1️⃣ METER READINGS*
+🔵 Petrol Nozzles (1–8):
+${nozPetLines||'   —'}   ▶ Petrol Total: ${V('mt_pet_total')}
+   ▶ P1 Allocated: ${V('mt_p1_alloc')}
+   ▶ P2 Allocated: ${V('mt_p2_alloc')}
+🟣 Excellium Nozzles:
+${nozExLines||'   —'}   ▶ Excellium Total: ${V('mt_e1_total')}
+🔷 Diesel Nozzles (3B, 4B):
+${nozDLines||'   —'}   ▶ Diesel Total: ${V('mt_d1_total')}
+
+*2️⃣ FUEL SALES*
+   Diesel D1:  ${V('d1_L')} → ${V('d1_val')}
+   Petrol P1:  ${V('p1_L')} → ${V('p1_val')}
+   Petrol P2:  ${V('p2_L')} → ${V('p2_val')}
+   Excellium:  ${V('e1_L')} → ${V('e1_val')}
+   ▶ Total Petrol: ${V('pet_total_L')} | ${V('pet_total_val')}
+   ▶ Total Fuel: ${V('total_fuel_L')}
+
+*3️⃣ CLOSING STOCK (Dip)*
+   D1: ${fmt(N2('d1_stock'))} L | P1: ${fmt(N2('p1_stock'))} L
+   P2: ${fmt(N2('p2_stock'))} L | E1: ${fmt(N2('e1_stock'))} L
+   ▶ Total Petrol Stock: ${V('total_pet_stock')}
+
+*4️⃣ DELIVERIES*
+   Diesel → D1:    ${fmt(N2('d1_del'))} L @ Rs ${fmt(N2('d1_del_rate'))} = ${V('d1_del_val')}
+   Petrol → P1:    ${fmt(N2('p1_del'))} L @ Rs ${fmt(N2('p1_del_rate'))} = ${V('p1_del_val')}
+   Petrol → P2:    ${fmt(N2('p2_del'))} L @ Rs ${fmt(N2('p2_del_rate'))} = ${V('p2_del_val')}
+   Excellium → E1: ${fmt(N2('e1_del'))} L @ Rs ${fmt(N2('e1_del_rate'))} = ${V('e1_del_val')}
+   D1 Adj: ${N2('d1_adj')} L | P1 Adj: ${N2('p1_adj')} L | P2 Adj: ${N2('p2_adj')} L | E1 Adj: ${N2('e1_adj')} L
+   ▶ Total Received: ${V('total_del_L')} | Purchase: ${V('total_del_val')}
+
+*5️⃣ LUBRICANTS*
+${(() => { let lines=''; document.querySelectorAll('#lub-body tr').forEach(tr=>{ const p=tr.querySelector('.lub-prod')?.value||''; const q=parseFloat(tr.querySelector('.lub-qty')?.value)||0; const r=parseFloat(tr.querySelector('.lub-rate')?.value)||0; const v=q*r; if(p && (q||r||v)) lines += `   ${p}: ${q} × Rs ${fmt(r)} = Rs ${fmt(v)}\n`; }); return lines || '   (none)\n'; })()}   ▶ Total: ${V('total_lub')}
+
+*6️⃣ PUMP SALES / INCOME*
+   Diesel:     ${V('g_diesel')}
+   Petrol:     ${V('g_petrol')}
+   Excellium:  ${V('g_excel')}
+   Lubricants: ${V('g_lub')}
+   Infini Card Commission:Rs ${fmt(N2('infini_commission'))}
+   Fines:                 Rs ${fmt(N2('fines_collected'))}
+   ${document.getElementById('other_income_name')?.value?.trim() ? document.getElementById('other_income_name').value.trim()+':': 'Other Income:'} Rs ${fmt(N2('other_income_amount'))}
+   ▶ *PUMP GROSS INCOME: ${V('gross_total')}*
+
+*7️⃣ EXPENSE CLASSIFICATION*
+${expLines||'   (none)'}   Pump Expenses: ${V('pump_exp_total')}
+   Other Business Expenses: ${V('drawer_exp_total')}
+   ▶ *Total Cash Expenses: ${V('total_exp')}*
+   ▶ *Pump Net After Pump Expenses: ${V('pump_net')}*
+
+*8️⃣ DRAWER RECONCILIATION*
+   HBL Card:             Rs ${fmt(N2('hbl'))}
+   Alfalah Card:         Rs ${fmt(N2('alfalah'))}
+   JazzCash Sale:        Rs ${fmt(N2('jazzcash_sale'))}
+   Infini Card Sale:     Rs ${fmt(N2('infini_sale'))} (Parco ledger / non-cash)
+   Infini Commission:    Rs ${fmt(N2('infini_commission'))} (cash income)
+   Credit Sales:         Rs ${fmt(N2('credit_today'))}
+   ▶ Total Non-Cash: ${V('total_noncash')}
+   Opening Float:  Rs ${fmt(N2('opening_float'))}
+   Outside Cash:   Rs ${fmt(N2('external_cash'))}
+   Pump Cash Before Expenses: ${V('pump_cash_before_exp')}
+   Drawer Cash After Expenses: ${V('op_cash')}
+   True Credit Recovery Cash: ${V('rec_cash_total')}
+   Other Non-Customer Cash Inflows: ${V('other_cash_in_total')}
+   Alfalah/Card Deposit: Rs ${fmt(N2('cash_deposit'))}
+   Cash Removed:   Rs ${fmt(N2('owner_draw'))}
+   Cash Transfers / Fuel Payment Flow:
+${cashMoveLines||'   (none)\n'}   Cash Transfers Out:  ${V('bridge_cash_out')}
+   Alfalah Deposit / Card Settlement: ${V('bridge_bank_total')}
+   Fuel Supply Payment to Parco (SCB): ${V('bridge_parco_total')}
+   Owner Account Transfer: ${V('bridge_owner_total')}
+   Owner Bridge Transfer Out: ${V('bridge_owner_bridge_total')}
+   Inter-Business Advance Out: ${V('bridge_interbiz_adv_total')}
+   Other Business Transfer: ${V('bridge_otherbiz_total')}
+   Customer / Ledger Transfer: ${V('bridge_customer_total')}
+   Other Cash Transfer: ${V('bridge_other_total')}
+   Other Cash Inflows / Non-Customer Receipts:
+${otherInLines||'   (none)\n'}   Owner Bridge Transfer In: ${V('other_owner_bridge_in_total')}
+   Inter-Business Recovery In: ${V('other_interbiz_recovery_total')}
+   Rental / Side Income: ${V('other_rental_total')}
+   Other Non-Customer Receipt: ${V('other_receipt_total')}
+   ▶ Expected Cash: ${V('expected_cash')}
+   Actual Counted: Rs ${fmt(N2('actual_cash'))}
+   ▶ *Cash Difference: ${V('cash_diff')}*
+   ▶ *Total Physical Cash: ${V('total_cash')}*
+
+*9️⃣ TRUE CREDIT RECOVERY*
+${recLines||'   (none today)'}   Cash: ${V('rec_cash_total')} | Cheque: ${V('rec_cheq_total')} | Transfer: ${V('rec_bank_total')}
+   ▶ *True Credit Recovery Total: ${V('total_rec_all')}*
+
+*🔟 TANK VARIATION*
+   D1:  ${V('var_d1')}
+   P1:  ${V('var_p1')}
+   P2:  ${V('var_p2')}
+   E1:  ${V('var_e1')}
+   ▶ Combined Petrol Variation: ${V('var_pet_combined')}
+
+*1️⃣1️⃣ END-OF-DAY SUMMARY*
+   Pump Gross: ${V('sum_pump_gross')}
+   Pump Expenses: ${V('sum_pump_exp')}
+   ▶ Pump Net: ${V('sum_pump_net')}
+   Other Business Expense: ${V('sum_drawer_exp')}
+   True Credit Recovery Cash: ${V('sum_recovery_cash')}
+   Other Cash Inflows: ${V('sum_other_in_total')}
+   Cash Transfers Out: ${V('sum_bridge_out')}
+   Owner Bridge Out: ${V('sum_bridge_owner_bridge')}
+   Inter-Business Advance Out: ${V('sum_bridge_interbiz_adv')}
+   Inter-Business Recovery In: ${V('sum_other_interbiz_recovery')}
+   Fuel Supply to Parco: ${V('sum_bridge_parco')}
+   Expected Cash: ${V('sum_expected_cash')}
+   Actual Cash: ${V('sum_actual_cash')}
+   ▶ Final Cash: ${V('sum_final_cash')}
+   MTD Diesel Tank: ${V('sum_tank_mtd_d1')}
+   MTD Petrol Tank: ${V('sum_tank_mtd_pet')}
+━━━━━━━━━━━━━━━━━━━━━━━
+✅ Generated from Humsafar Daily Reporting V20.1: ${new Date().toLocaleString('en-PK')}`;
+
+  document.getElementById('waText').textContent=txt;
+  document.getElementById('waWrap').classList.add('show');
+  document.getElementById('waWrap').scrollIntoView({behavior:'smooth'});
+  showSubmitPanel();
+}
+
+function generatePDF(){
+  if(!saveDailyClose(true,{action:'PDF report'})) return;
+  window.print();
+}
+
+function copyWA(){
+  navigator.clipboard.writeText(document.getElementById('waText').textContent).then(()=>{
+    const b=document.querySelector('.copy-btn');
+    b.textContent='✅ Copied!';
+    setTimeout(()=>b.innerHTML='📋 Copy to Clipboard',2500);
+  });
+}
+
+function safeFileDate(dateStr){
+  return String(dateStr||'unknown').replace(/\//g,'-').replace(/[^0-9A-Za-z-]/g,'');
+}
+
+function downloadJson(filename, data){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function exportTodayClosingJson(){
+  calc();
+  const snap=currentDailySnapshot();
+  if(!snap){
+    alert('Enter a valid report date before exporting today.');
+    return;
+  }
+  downloadJson(`humsafar-v20-1-closing-${safeFileDate(snap.date)}.json`,{
+    exportedAt:new Date().toISOString(),
+    type:'humsafar-v20-1-daily-closing',
+    validation:LAST_VALIDATION,
+    closing:snap
+  });
+}
+
+function exportAllSavedDataJson(){
+  const records=getSavedRecords();
+  downloadJson(`humsafar-v20-1-all-local-data-${safeFileDate(formatReportDate(new Date()))}.json`,{
+    exportedAt:new Date().toISOString(),
+    type:'humsafar-v20-1-all-local-data',
+    storageKey:STORAGE_KEY,
+    records
+  });
+}
+
+function clearSavedClosing(){
+  const date=(document.getElementById('reportDate')?.value||'').trim();
+  if(!parseReportDate(date)){
+    alert('Enter a valid report date before clearing a saved closing.');
+    return;
+  }
+  const records=getSavedRecords();
+  if(!records[date]){
+    alert(`No saved closing found for ${date}.`);
+    return;
+  }
+  if(!confirm(`Clear saved closing for ${date}? This only removes the local saved record for that date.`)) return;
+  delete records[date];
+  putSavedRecords(records);
+  setAutofillStatus(`Saved closing cleared for ${date}`);
+  S('last_saved_date','—');
+  S('last_saved_at','—');
+  S('autofill_mode','Manual / cleared local saved record');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESET
+   ══════════════════════════════════════════════════════════════ */
+function resetAll(){
+  if(!confirm('Clear all fields and reset the form? · تمام فیلڈز صاف ہو جائیں گے')) return;
+  // clear all editable inputs
+  document.querySelectorAll('input[type=number], input[type=text]').forEach(el=>{
+    if(!el.classList.contains('c')&&!el.classList.contains('w')&&!el.classList.contains('f')&&el.id!=='reportDate') el.value='';
+  });
+  // reset all selects to first option
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+
+  // restore hardcoded lub rows (clear values but keep rows)
+  document.querySelectorAll('#lub-body .lub-qty, #lub-body .lub-rate').forEach(el=>el.value='');
+  document.querySelectorAll('#lub-body .lub-val').forEach(el=>el.value='');
+
+  // restore hardcoded cashmove rows (clear values but keep rows)
+  document.querySelectorAll('#cashmove-body .cm-amt').forEach(el=>el.value='');
+  document.querySelectorAll('#cashmove-body .cm-note').forEach(el=>el.value='');
+
+  // restore hardcoded otherin rows (clear values but keep the 2 hardcoded rows)
+  document.querySelectorAll('#otherin-body .oi-cash, #otherin-body .oi-bank').forEach(el=>el.value='');
+  document.querySelectorAll('#otherin-body .oi-source, #otherin-body .oi-note').forEach(el=>el.value='');
+  document.querySelectorAll('#otherin-body .oi-total').forEach(el=>el.value='');
+  document.querySelectorAll('#otherin-body .oi-type').forEach(s=>s.selectedIndex=0);
+  // remove any dynamically added otherin rows beyond the 2 hardcoded ones
+  const otherInRows = document.querySelectorAll('#otherin-body tr');
+  otherInRows.forEach((tr,i)=>{ if(i>=2) tr.remove(); });
+
+  // reset dynamic rows to V20.1 daily-close defaults
+  document.getElementById('rec-body').innerHTML='';
+  document.getElementById('exp-rows').innerHTML='';
+  ensureDailyRows();
+  // hide WA preview and validation panel
+  document.getElementById('waWrap').classList.remove('show');
+  document.getElementById('val-notes').classList.remove('show');
+  document.getElementById('submit-panel').style.display='none';
+  autofillFromPreviousDay(false);
+  calc();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GOOGLE SHEETS INTEGRATION
+   ══════════════════════════════════════════════════════════════ */
+
+// ── STEP 1: Paste your Apps Script Web App URL here ───────────
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz0fBfmofj4eUP94YrhGPQ6dLvPjOXA1ChmgV9UURe-3gpoQjjuinP5TAQCKaxOcC8/exec';
+// ── STEP 2: Set accountant password here ──────────────────────
+const SUBMIT_PASSWORD = 'Humsafar2024!';
+
+function showSubmitPanel(){
+  const panel = document.getElementById('submit-panel');
+  if(panel){
+    panel.style.display='block';
+    setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),400);
+  }
+  const pwd = document.getElementById('submit-password');
+  const status = document.getElementById('submit-status');
+  if(pwd) pwd.value='';
+  if(status) status.style.display='none';
+}
+
+function collectReportData(){
+  const N2 = id => parseFloat(String(document.getElementById(id)?.value||'').replace(/[^0-9.-]/g,''))||0;
+  const V  = id => document.getElementById(id)?.value||'';
+
+  // Build structured recovery rows
+  const recoveryRows=[];
+  document.querySelectorAll('#rec-body tr').forEach(tr=>{
+    const customer = tr.querySelector('.rc-cust')?.value||'';
+    const cash     = parseFloat(tr.querySelector('.rc-c')?.value)||0;
+    const cheque   = parseFloat(tr.querySelector('.rc-q')?.value)||0;
+    const transfer = parseFloat(tr.querySelector('.rc-b')?.value)||0;
+    if(customer&&(cash||cheque||transfer)){
+      recoveryRows.push({customer,cash,cheque,transfer});
+    }
+  });
+
+  // Build structured expense rows
+  const expenseRows=[];
+  document.querySelectorAll('.exp-row').forEach(row=>{
+    const description=(row.querySelector('.en')?.value||'').trim();
+    const amount=parseFloat(row.querySelector('.ea')?.value)||0;
+    const category=row.querySelector('.ec')?.value||'pump';
+    if(description||amount){
+      expenseRows.push({description:description||'Misc',amount,category});
+    }
+  });
+
+  return {
+    date: V('reportDate'),
+    submitted_at: new Date().toLocaleString('en-PK'),
+    // Meter totals
+    mt_pet_total:V('mt_pet_total'), mt_p1_alloc:V('mt_p1_alloc'),
+    mt_p2_alloc:V('mt_p2_alloc'), mt_e1_total:V('mt_e1_total'), mt_d1_total:V('mt_d1_total'),
+    // Fuel sales
+    d1_L:N2('d1_L'), d1_rate:N2('d1_rate'), d1_val:N2('d1_val'),
+    p1_L:N2('p1_L'), p1_rate:N2('p1_rate'), p1_val:N2('p1_val'),
+    p2_L:N2('p2_L'), p2_rate:N2('p2_rate'), p2_val:N2('p2_val'),
+    e1_L:N2('e1_L'), e1_rate:N2('e1_rate'), e1_val:N2('e1_val'),
+    pet_total_L:N2('pet_total_L'), pet_total_val:N2('pet_total_val'),
+    total_fuel_L:N2('total_fuel_L'),
+    // Deliveries
+    d1_del:N2('d1_del'), d1_del_rate:N2('d1_del_rate'), d1_del_val:N2('d1_del_val'),
+    p1_del:N2('p1_del'), p1_del_rate:N2('p1_del_rate'), p1_del_val:N2('p1_del_val'),
+    p2_del:N2('p2_del'), p2_del_rate:N2('p2_del_rate'), p2_del_val:N2('p2_del_val'),
+    e1_del:N2('e1_del'), e1_del_rate:N2('e1_del_rate'), e1_del_val:N2('e1_del_val'),
+    d1_adj:N2('d1_adj'), p1_adj:N2('p1_adj'), p2_adj:N2('p2_adj'), e1_adj:N2('e1_adj'),
+    // Gross sales
+    gross_total:N2('gross_total'), total_lub:N2('total_lub'),
+    jazzcash_sale:N2('jazzcash_sale'), infini_sale:N2('infini_sale'),
+    infini_commission:N2('infini_commission'), fines_collected:N2('fines_collected'),
+    other_income_name:V('other_income_name'), other_income_amount:N2('other_income_amount'),
+    // Cash
+    hbl:N2('hbl'), alfalah:N2('alfalah'), credit_today:N2('credit_today'),
+    total_noncash:N2('total_noncash'), opening_float:N2('opening_float'),
+    op_cash:N2('op_cash'), rec_cash_total:N2('rec_cash_total'),
+    bridge_cash_out:N2('bridge_cash_out'), expected_cash:N2('expected_cash'),
+    actual_cash:N2('actual_cash'), cash_diff:N2('cash_diff'), total_cash:N2('total_cash'),
+    // Expenses totals
+    total_exp:N2('total_exp'), pump_exp_total:N2('pump_exp_total'),
+    // Recovery totals
+    rec_cheq_total:N2('rec_cheq_total'), rec_bank_total:N2('rec_bank_total'),
+    total_rec_all:N2('total_rec_all'),
+    // Tank variation
+    tk_d1_open:N2('tk_d1_open'), tk_d1_dip:N2('tk_d1_dip'), var_d1:V('var_d1'),
+    tk_p1_open:N2('tk_p1_open'), tk_p1_dip:N2('tk_p1_dip'), var_p1:V('var_p1'),
+    tk_p2_open:N2('tk_p2_open'), tk_p2_dip:N2('tk_p2_dip'), var_p2:V('var_p2'),
+    tk_e1_open:N2('tk_e1_open'), tk_e1_dip:N2('tk_e1_dip'), var_e1:V('var_e1'),
+    var_pet_combined:V('var_pet_combined'),
+    // Mini summary
+    mini_pump_gross:N2('mini_pump_gross'), mini_pump_net:N2('mini_pump_net'),
+    mini_noncash:N2('mini_noncash'), mini_recovery:N2('mini_recovery'),
+    mini_final_cash:N2('mini_final_cash'),
+    // Structured arrays (parsed by Apps Script)
+    recovery_rows: JSON.stringify(recoveryRows),
+    expense_rows:  JSON.stringify(expenseRows),
+  };
+}
+
+async function submitToSheets(){
+  const pwdInput  = document.getElementById('submit-password');
+  const statusEl  = document.getElementById('submit-status');
+
+  // Password check
+  if(pwdInput.value !== SUBMIT_PASSWORD){
+    statusEl.style.display='block';
+    statusEl.style.color='var(--flag)';
+    statusEl.innerHTML='❌ Incorrect password · غلط پاس ورڈ';
+    pwdInput.value=''; pwdInput.focus();
+    return;
+  }
+
+  // URL check
+  if(!SHEETS_URL||SHEETS_URL==='YOUR_GOOGLE_APPS_SCRIPT_URL_HERE'){
+    statusEl.style.display='block';
+    statusEl.style.color='var(--amber)';
+    statusEl.innerHTML='⚠ Google Sheets URL not configured. Contact admin.';
+    return;
+  }
+
+  // Date check
+  if(!document.getElementById('reportDate').value){
+    statusEl.style.display='block';
+    statusEl.style.color='var(--flag)';
+    statusEl.innerHTML='❌ No date entered on the form.';
+    return;
+  }
+
+  statusEl.style.display='block';
+  statusEl.style.color='#6622AA';
+  statusEl.innerHTML='⏳ Saving to Google Sheets... · محفوظ ہو رہا ہے';
+
+  try{
+    const data=collectReportData();
+    await fetch(SHEETS_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+    statusEl.style.color='var(--green)';
+    statusEl.innerHTML=`✅ Report for ${data.date} saved successfully! · ${data.date} کی رپورٹ محفوظ ہو گئی`;
+    pwdInput.value='';
+  } catch(err){
+    statusEl.style.color='var(--flag)';
+    statusEl.innerHTML='❌ Network error. Check internet and try again. · انٹرنیٹ چیک کریں';
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STARTUP
+   ══════════════════════════════════════════════════════════════ */
+ensureDailyRows();
+// set today's date
+const td=new Date();
+document.getElementById('reportDate').value=
+  String(td.getDate()).padStart(2,'0')+'/'+
+  String(td.getMonth()+1).padStart(2,'0')+'/'+td.getFullYear();
+autofillFromPreviousDay(false);
+calc();
+</script>
+</body>
+</html>
